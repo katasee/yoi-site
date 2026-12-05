@@ -21,9 +21,9 @@
 <link rel="icon" href="../img/favicon.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fonts/ElmsSans-Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="../style.css?v=9">
+<link rel="stylesheet" href="../style.css?v=10">
 <link rel="stylesheet" href="../story/story.css?v=2">
-<script src="../reveal.js?v=8" defer></script>
+<script src="../reveal.js?v=9" defer></script>
 <script src="../story/screens-uk.js?v=1" defer></script>
 <script src="../story/story.js?v=2" defer></script>
 </head>
@@ -163,45 +163,117 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Як це працює</h2>
-        <p>Три кроки — і місяць розписаний.</p>
+        <p>YOi сам проведе тебе цими кроками, щойно ти вперше відкриєш застосунок.</p>
       </div>
-      <div class="grid grid-3">
-        <div class="card step">
-          <div>
-            <span class="step-num">1</span>
-            <h3>Заповни місяць</h3>
-            <p>Обери робочі дні й години — вільні вікна на весь місяць з'являться за хвилину.</p>
-          </div>
-          <div class="demo" aria-hidden="true">
-            <div class="chips days"><span class="chip on">Пн</span><span class="chip on">Вт</span><span class="chip">Ср</span><span class="chip on">Чт</span><span class="chip on">Пт</span><span class="chip">Сб</span><span class="chip">Нд</span></div>
-            <div class="demo-label">Години</div>
-            <div class="chips"><span class="chip on">9:00</span><span class="chip on">11:00</span><span class="chip">12:00</span><span class="chip on">14:00</span><span class="chip">15:00</span><span class="chip on">17:00</span><span class="chip">18:00</span><span class="chip">19:00</span></div>
-          </div>
+      <div class="tl">
+        <span class="tl-line" aria-hidden="true"><span class="tl-fill"></span></span>
+        <ol class="tl-list">
+      <li class="tl-step">
+        <div class="tl-text">
+          <i class="tl-dot" aria-hidden="true"></i>
+          <div class="tl-meta"><span class="tl-num">Крок 1</span><span class="tl-tag">Старт</span></div>
+          <h3>Увійди й обери валюту</h3>
+          <p>Продовжи з Apple, Google або email — кабінет відкриється одразу. Перша картка запропонує налаштувати все разом і попросить обрати валюту: zł, ₴, $ чи €.</p>
         </div>
-        <div class="card step">
-          <div>
-            <span class="step-num">2</span>
-            <h3>Надішли графік</h3>
-            <p>YOi збирає вільні вікна в готове повідомлення. Скопіюй — і одразу в Direct чи сторіс.</p>
-          </div>
-          <div class="demo" aria-hidden="true">
-            <div class="demo-label">Надіслати графік · Листопад</div>
-            <div class="message">3.11-9:00/11:00/14:00/17:00<br>5.11-17:00<br>10.11-9:00/11:00/14:00<br>14.11-11:00/14:00/17:00</div>
-            <div class="buttons"><span class="btn">Скопіювати</span><span class="btn primary">Надіслати</span></div>
-          </div>
+        <div class="tl-visual" aria-hidden="true">
+        <div class="tl-panel">
+          <b class="tl-ptitle">Вітаємо в YOi!</b>
+          <p class="tl-pmuted">Допомогти вам налаштувати застосунок?</p>
+          <div class="demo-label">Крок 1: оберіть валюту</div>
+          <div class="tl-cur"><span class="chip on">PLN</span><span class="chip">UAH</span><span class="chip">USD</span><span class="chip">EUR</span></div>
+          <div class="buttons"><span class="btn">Пропустити</span><span class="btn primary">Так, допоможіть</span></div>
         </div>
-        <div class="card step">
-          <div>
-            <span class="step-num">3</span>
-            <h3>Запиши клієнта</h3>
-            <p>Торкнись вільного вікна, обери клієнта й послугу — запис готовий, ціна підставиться сама.</p>
-          </div>
-          <div class="demo" aria-hidden="true">
-            <div class="row free"><time>14:00</time><span>Вільно</span></div>
-            <span class="arrow">↓</span>
-            <div class="row"><time>14:00</time><span><b>Анастасія</b><small>Френч · 150 zł</small></span></div>
-          </div>
         </div>
+      </li>
+      <li class="tl-step">
+        <div class="tl-text">
+          <i class="tl-dot" aria-hidden="true"></i>
+          <div class="tl-meta"><span class="tl-num">Крок 2</span><span class="tl-tag">Послуги</span></div>
+          <h3>Додай свої послуги</h3>
+          <p>У вкладці «Статистика» відкрий «Мої послуги» й натисни «+». Впиши, що ти робиш, і ціну — під час запису вона підставиться сама.</p>
+        </div>
+        <div class="tl-visual" aria-hidden="true">
+        <div class="tl-panel">
+          <b class="tl-ptitle">Мої послуги</b>
+          <div class="tl-li"><span>Манікюр гель-лак</span><b>160 zł</b></div><div class="tl-li"><span>Френч</span><b>150 zł</b></div><div class="tl-li"><span>Стрижка й укладка</span><b>130 zł</b></div>
+          <div class="tl-add">+ Додати послугу</div>
+        </div>
+        </div>
+      </li>
+      <li class="tl-step">
+        <div class="tl-text">
+          <i class="tl-dot" aria-hidden="true"></i>
+          <div class="tl-meta"><span class="tl-num">Крок 3</span><span class="tl-tag">Клієнти</span></div>
+          <h3>Додай клієнтів</h3>
+          <p>У вкладці «Клієнти» натисни «+»: нік в Instagram, ім’я й телефон. Історія записів збирається поруч, а написати чи подзвонити можна одним дотиком.</p>
+        </div>
+        <div class="tl-visual" aria-hidden="true">
+        <div class="tl-panel">
+          <b class="tl-ptitle">Новий клієнт</b>
+          <div class="tl-field"><small>Нік в Instagram</small><span>@nastia</span></div>
+          <div class="tl-field"><small>Ім’я</small><span>Анастасія</span></div>
+          <div class="tl-field"><small>Телефон</small><span>+48 ___ ___ ___</span></div>
+          <div class="btn primary tl-full">Додати</div>
+        </div>
+        <div class="tl-bubble"><i class="tl-av">A</i><span><b>Анастасія</b><em>Instagram</em><br>Привіт! Можна записатись на френч?</span></div>
+        </div>
+      </li>
+      <li class="tl-step">
+        <div class="tl-text">
+          <i class="tl-dot" aria-hidden="true"></i>
+          <div class="tl-meta"><span class="tl-num">Крок 4</span><span class="tl-tag">Вікна</span></div>
+          <h3>Відкрий вільні вікна</h3>
+          <p>У «Розкладі» натисни «+» й обери дні та години, коли приймаєш, — вільні вікна з’являться на весь місяць.</p>
+        </div>
+        <div class="tl-visual" aria-hidden="true">
+        <div class="tl-panel">
+          <div class="chips days"><span class="chip on">Пн</span><span class="chip on">Вт</span><span class="chip">Ср</span><span class="chip on">Чт</span><span class="chip on">Пт</span><span class="chip">Сб</span><span class="chip">Нд</span></div>
+          <div class="demo-label">Години</div>
+          <div class="chips"><span class="chip on">9:00</span><span class="chip on">11:00</span><span class="chip">12:00</span><span class="chip on">14:00</span><span class="chip">15:00</span><span class="chip on">17:00</span><span class="chip">18:00</span><span class="chip">19:00</span></div>
+          <div class="btn primary tl-full">Додати вікна</div>
+        </div>
+        </div>
+      </li>
+      <li class="tl-step">
+        <div class="tl-text">
+          <i class="tl-dot" aria-hidden="true"></i>
+          <div class="tl-meta"><span class="tl-num">Крок 5</span><span class="tl-tag">Графік</span></div>
+          <h3>Надішли графік</h3>
+          <p>Натисни «Надіслати графік» — YOi збере вільні вікна в готовий текст. Скопіюй у Direct чи сторіс або надішли клієнту напряму.</p>
+        </div>
+        <div class="tl-visual" aria-hidden="true">
+        <div class="tl-panel">
+          <div class="demo-label">Надіслати графік · Листопад</div>
+          <div class="message">3.11-9:00/11:00/14:00/17:00<br>5.11-17:00<br>10.11-9:00/11:00/14:00</div>
+          <div class="buttons"><span class="btn">Скопіювати</span><span class="btn primary">Надіслати</span></div>
+        </div>
+        <div class="tl-bubble"><i class="tl-av">A</i><span><b>Анастасія</b><em>Instagram</em><br>Хочу на 14:00 у вівторок!</span></div>
+        </div>
+      </li>
+      <li class="tl-step">
+        <div class="tl-text">
+          <i class="tl-dot" aria-hidden="true"></i>
+          <div class="tl-meta"><span class="tl-num">Крок 6</span><span class="tl-tag">Запис</span></div>
+          <h3>Запиши клієнта</h3>
+          <p>Торкнись вільного віконця, обери клієнта й послугу — і запис готовий.</p>
+        </div>
+        <div class="tl-visual" aria-hidden="true">
+        <div class="tl-panel">
+          <div class="row free"><time>14:00</time><span>Вільно</span></div>
+          <span class="arrow">↓</span>
+          <div class="row"><time>14:00</time><span><b>Анастасія</b><small>Френч · 150 zł</small></span></div>
+          <div class="tl-toast">✓ Запис додано</div>
+        </div>
+        </div>
+      </li>
+      <li class="tl-step tl-done">
+        <div class="tl-text">
+          <i class="tl-dot" aria-hidden="true"></i>
+          <h3>Все готово!</h3>
+          <p>Послуги, клієнти й вікна на місці. Можна приймати записи.</p>
+        </div>
+      </li>
+        </ol>
       </div>
     </div>
   </section>

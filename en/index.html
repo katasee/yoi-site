@@ -21,9 +21,9 @@
 <link rel="icon" href="../img/favicon.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fonts/ElmsSans-Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="../style.css?v=9">
+<link rel="stylesheet" href="../style.css?v=10">
 <link rel="stylesheet" href="../story/story.css?v=2">
-<script src="../reveal.js?v=8" defer></script>
+<script src="../reveal.js?v=9" defer></script>
 <script src="../story/screens-en.js?v=1" defer></script>
 <script src="../story/story.js?v=2" defer></script>
 </head>
@@ -163,45 +163,117 @@
     <div class="wrap">
       <div class="section-head">
         <h2>How it works</h2>
-        <p>Three steps, and your month is set.</p>
+        <p>YOi walks you through these steps the first time you open the app.</p>
       </div>
-      <div class="grid grid-3">
-        <div class="card step">
-          <div>
-            <span class="step-num">1</span>
-            <h3>Fill the month</h3>
-            <p>Pick your working days and hours, and a whole month of free windows appears in a minute.</p>
-          </div>
-          <div class="demo" aria-hidden="true">
-            <div class="chips days"><span class="chip on">Mo</span><span class="chip on">Tu</span><span class="chip">We</span><span class="chip on">Th</span><span class="chip on">Fr</span><span class="chip">Sa</span><span class="chip">Su</span></div>
-            <div class="demo-label">Hours</div>
-            <div class="chips"><span class="chip on">9:00</span><span class="chip on">11:00</span><span class="chip">12:00</span><span class="chip on">14:00</span><span class="chip">15:00</span><span class="chip on">17:00</span><span class="chip">18:00</span><span class="chip">19:00</span></div>
-          </div>
+      <div class="tl">
+        <span class="tl-line" aria-hidden="true"><span class="tl-fill"></span></span>
+        <ol class="tl-list">
+      <li class="tl-step">
+        <div class="tl-text">
+          <i class="tl-dot" aria-hidden="true"></i>
+          <div class="tl-meta"><span class="tl-num">Step 1</span><span class="tl-tag">Start</span></div>
+          <h3>Sign in and pick your currency</h3>
+          <p>Continue with Apple, Google or email and you’re straight in. The first card offers to set things up together and asks for your currency: zł, ₴, $ or €.</p>
         </div>
-        <div class="card step">
-          <div>
-            <span class="step-num">2</span>
-            <h3>Send your schedule</h3>
-            <p>YOi turns your free windows into a ready message. Copy it straight into a DM or a story.</p>
-          </div>
-          <div class="demo" aria-hidden="true">
-            <div class="demo-label">Send schedule · November</div>
-            <div class="message">3.11-9:00/11:00/14:00/17:00<br>5.11-17:00<br>10.11-9:00/11:00/14:00<br>14.11-11:00/14:00/17:00</div>
-            <div class="buttons"><span class="btn">Copy</span><span class="btn primary">Send</span></div>
-          </div>
+        <div class="tl-visual" aria-hidden="true">
+        <div class="tl-panel">
+          <b class="tl-ptitle">Welcome to YOi!</b>
+          <p class="tl-pmuted">Shall we set the app up together?</p>
+          <div class="demo-label">Step 1: choose your currency</div>
+          <div class="tl-cur"><span class="chip on">PLN</span><span class="chip">UAH</span><span class="chip">USD</span><span class="chip">EUR</span></div>
+          <div class="buttons"><span class="btn">Skip</span><span class="btn primary">Yes, help me</span></div>
         </div>
-        <div class="card step">
-          <div>
-            <span class="step-num">3</span>
-            <h3>Book a client</h3>
-            <p>Tap a free window, pick the client and the service, and the booking is done, price included.</p>
-          </div>
-          <div class="demo" aria-hidden="true">
-            <div class="row free"><time>14:00</time><span>Free</span></div>
-            <span class="arrow">↓</span>
-            <div class="row"><time>14:00</time><span><b>Anastasia</b><small>French tips · 150 zł</small></span></div>
-          </div>
         </div>
+      </li>
+      <li class="tl-step">
+        <div class="tl-text">
+          <i class="tl-dot" aria-hidden="true"></i>
+          <div class="tl-meta"><span class="tl-num">Step 2</span><span class="tl-tag">Services</span></div>
+          <h3>Add your services</h3>
+          <p>In the Stats tab, open “My Services” and tap “+”. Write what you do and the price — when you book, it fills itself in.</p>
+        </div>
+        <div class="tl-visual" aria-hidden="true">
+        <div class="tl-panel">
+          <b class="tl-ptitle">My Services</b>
+          <div class="tl-li"><span>Gel manicure</span><b>160 zł</b></div><div class="tl-li"><span>French</span><b>150 zł</b></div><div class="tl-li"><span>Cut & style</span><b>130 zł</b></div>
+          <div class="tl-add">+ Add service</div>
+        </div>
+        </div>
+      </li>
+      <li class="tl-step">
+        <div class="tl-text">
+          <i class="tl-dot" aria-hidden="true"></i>
+          <div class="tl-meta"><span class="tl-num">Step 3</span><span class="tl-tag">Clients</span></div>
+          <h3>Add your clients</h3>
+          <p>In the Clients tab, tap “+”: Instagram handle, name and phone. The booking history builds up next to it, and you can message or call in one tap.</p>
+        </div>
+        <div class="tl-visual" aria-hidden="true">
+        <div class="tl-panel">
+          <b class="tl-ptitle">New client</b>
+          <div class="tl-field"><small>Instagram handle</small><span>@nastia</span></div>
+          <div class="tl-field"><small>Name</small><span>Anastasia</span></div>
+          <div class="tl-field"><small>Phone</small><span>+48 ___ ___ ___</span></div>
+          <div class="btn primary tl-full">Add</div>
+        </div>
+        <div class="tl-bubble"><i class="tl-av">A</i><span><b>Anastasia</b><em>Instagram</em><br>Hi! Can I book a French manicure?</span></div>
+        </div>
+      </li>
+      <li class="tl-step">
+        <div class="tl-text">
+          <i class="tl-dot" aria-hidden="true"></i>
+          <div class="tl-meta"><span class="tl-num">Step 4</span><span class="tl-tag">Windows</span></div>
+          <h3>Open free windows</h3>
+          <p>In Schedule, tap “+” and pick the days and hours you work — free windows appear for the whole month.</p>
+        </div>
+        <div class="tl-visual" aria-hidden="true">
+        <div class="tl-panel">
+          <div class="chips days"><span class="chip on">Mo</span><span class="chip on">Tu</span><span class="chip">We</span><span class="chip on">Th</span><span class="chip on">Fr</span><span class="chip">Sa</span><span class="chip">Su</span></div>
+          <div class="demo-label">Hours</div>
+          <div class="chips"><span class="chip on">9:00</span><span class="chip on">11:00</span><span class="chip">12:00</span><span class="chip on">14:00</span><span class="chip">15:00</span><span class="chip on">17:00</span><span class="chip">18:00</span><span class="chip">19:00</span></div>
+          <div class="btn primary tl-full">Add slots</div>
+        </div>
+        </div>
+      </li>
+      <li class="tl-step">
+        <div class="tl-text">
+          <i class="tl-dot" aria-hidden="true"></i>
+          <div class="tl-meta"><span class="tl-num">Step 5</span><span class="tl-tag">Schedule</span></div>
+          <h3>Send your schedule</h3>
+          <p>Tap “Send schedule” and YOi turns your free windows into a ready text. Copy it to DMs or stories, or send it straight to a client.</p>
+        </div>
+        <div class="tl-visual" aria-hidden="true">
+        <div class="tl-panel">
+          <div class="demo-label">Send schedule · November</div>
+          <div class="message">3.11-9:00/11:00/14:00/17:00<br>5.11-17:00<br>10.11-9:00/11:00/14:00</div>
+          <div class="buttons"><span class="btn">Copy</span><span class="btn primary">Send</span></div>
+        </div>
+        <div class="tl-bubble"><i class="tl-av">A</i><span><b>Anastasia</b><em>Instagram</em><br>I’d like 14:00 on Tuesday!</span></div>
+        </div>
+      </li>
+      <li class="tl-step">
+        <div class="tl-text">
+          <i class="tl-dot" aria-hidden="true"></i>
+          <div class="tl-meta"><span class="tl-num">Step 6</span><span class="tl-tag">Booking</span></div>
+          <h3>Book your client</h3>
+          <p>Tap a free window, pick the client and the service — the booking is done.</p>
+        </div>
+        <div class="tl-visual" aria-hidden="true">
+        <div class="tl-panel">
+          <div class="row free"><time>14:00</time><span>Free</span></div>
+          <span class="arrow">↓</span>
+          <div class="row"><time>14:00</time><span><b>Anastasia</b><small>French · 150 zł</small></span></div>
+          <div class="tl-toast">✓ Booking added</div>
+        </div>
+        </div>
+      </li>
+      <li class="tl-step tl-done">
+        <div class="tl-text">
+          <i class="tl-dot" aria-hidden="true"></i>
+          <h3>All set!</h3>
+          <p>Services, clients and windows are in place. You can take bookings.</p>
+        </div>
+      </li>
+        </ol>
       </div>
     </div>
   </section>

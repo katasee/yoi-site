@@ -16,3 +16,28 @@
   });
 })();
 
+
+// "How it works" timeline: the line fills and dots light up as you scroll
+(function () {
+  var tl = document.querySelector(".tl");
+  if (!tl) return;
+  var fill = tl.querySelector(".tl-fill"), line = tl.querySelector(".tl-line");
+  var steps = Array.prototype.slice.call(tl.querySelectorAll(".tl-step"));
+  tl.classList.add("js");
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight, mark = vh * 0.55;
+    var lr = line.getBoundingClientRect();
+    fill.parentNode && tl.style.setProperty("--tl-p", Math.max(0, Math.min(lr.height, mark - lr.top)) + "px");
+    steps.forEach(function (s) {
+      var dot = s.querySelector(".tl-dot").getBoundingClientRect();
+      s.classList.toggle("on", dot.top < mark);
+      if (s.getBoundingClientRect().top < vh * 0.85) s.classList.add("seen");
+    });
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
+})();
