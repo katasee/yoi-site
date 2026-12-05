@@ -9,7 +9,7 @@
 .story-visual, .story-dots { display: none; }
 
 /* With JavaScript: the section gets tall and the stage sticks to the screen */
-.story.is-live .story-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.story.is-live .story-stage { position: sticky; top: var(--bar-h, 0px); height: calc(100vh - var(--bar-h, 0px)); height: calc(100svh - var(--bar-h, 0px)); overflow: hidden; }
 .story-grid { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 .story.is-live .story-grid { position: relative; height: 100%; max-width: none; padding: 0; }
 .story.is-live .story-copy { position: absolute; left: 20px; right: 20px; top: 0; padding: 0; height: var(--copy-h, 170px); }
