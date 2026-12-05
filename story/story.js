@@ -117,13 +117,16 @@
   reply.setAttribute('style', 'padding:17px 22px;border-radius:28px 28px 28px 9px;font-size:21px;font-weight:500;white-space:nowrap');
   var floaters = scraps.concat(chips, [dm, reply, icon]);
 
+  // sticky site header: the stage sits below it
+  function topbarH() { var b = document.querySelector('.topbar'); return b ? b.offsetHeight : 0; }
+
   // ---------- layout ----------
   var WEIGHTS = [0.7, 1.0, 0.8, 1.2, 1.0, 1.1, 0.8, 1.0];
   var STARTS = [], TOTAL = 0;
   WEIGHTS.forEach(function (w) { STARTS.push(TOTAL); TOTAL += w; });
-  var vw = 0, vh = 0, scale = 1, wide = false, side = 0, shift = 0, spread = 1;
+  var barH = 0, vw = 0, vh = 0, scale = 1, wide = false, side = 0, shift = 0, spread = 1;
   function layout() {
-    vw = window.innerWidth; vh = window.innerHeight; wide = vw >= 960;
+    vw = window.innerWidth; barH = topbarH(); vh = window.innerHeight - barH; wide = vw >= 960;
     var copyH = 0;
     if (!wide) {
       steps.forEach(function (s) { copyH = Math.max(copyH, s.offsetHeight); });
@@ -255,7 +258,7 @@
   var target = 0, cur = -1, running = false, visible = false, t0 = performance.now();
   function measure() {
     var r = section.getBoundingClientRect(), span = r.height - vh;
-    target = cl(-r.top / (span > 0 ? span : 1)) * TOTAL;
+    target = cl((barH - r.top) / (span > 0 ? span : 1)) * TOTAL;
   }
   function frame(now) {
     measure();
