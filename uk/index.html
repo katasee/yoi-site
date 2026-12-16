@@ -24,9 +24,11 @@
 <link rel="preload" href="../fonts/ElmsSans-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="../style.css?v=10">
 <link rel="stylesheet" href="../story/story.css?v=2">
+<link rel="stylesheet" href="../tutorial.css?v=1">
 <script src="../reveal.js?v=9" defer></script>
 <script src="../story/screens-uk.js?v=1" defer></script>
 <script src="../story/story.js?v=2" defer></script>
+<script src="../tutorial.js?v=1" defer></script>
 </head>
 <body>
 
@@ -35,7 +37,6 @@
       <a class="wordmark" href="./"><img src="../img/icon.png" alt="">YOi</a>
       <nav class="menu" aria-label="Меню">
         <a href="#how">Як це працює</a>
-        <a href="#features">Можливості</a>
         <a href="#privacy">Дані</a>
       </nav>
       <div class="top-right"><nav class="lang" aria-label="Мова">
@@ -160,163 +161,156 @@
     </div>
   </section>
 
-  <section class="how" id="how">
+  <section class="tut" id="how">
     <div class="wrap">
       <div class="section-head">
-        <h2>Як це працює</h2>
-        <p>YOi сам проведе тебе цими кроками, щойно ти вперше відкриєш застосунок.</p>
+        <h2>Як це <span class="rose">працює</span></h2>
+        <p>Справжні екрани YOi — і стрілочками, що де натискати.</p>
       </div>
-      <div class="tl">
-        <span class="tl-line" aria-hidden="true"><span class="tl-fill"></span></span>
-        <ol class="tl-list">
-      <li class="tl-step">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <div class="tl-meta"><span class="tl-num">Крок 1</span><span class="tl-tag">Старт</span></div>
-          <h3>Увійди й обери валюту</h3>
-          <p>Продовжи з Apple, Google або email — кабінет відкриється одразу. Перша картка запропонує налаштувати все разом і попросить обрати валюту: zł, ₴, $ чи €.</p>
-        </div>
-        <div class="tl-visual" aria-hidden="true">
-        <div class="tl-panel">
-          <b class="tl-ptitle">Вітаємо в YOi!</b>
-          <p class="tl-pmuted">Допомогти вам налаштувати застосунок?</p>
-          <div class="demo-label">Крок 1: оберіть валюту</div>
-          <div class="tl-cur"><span class="chip on">PLN</span><span class="chip">UAH</span><span class="chip">USD</span><span class="chip">EUR</span></div>
-          <div class="buttons"><span class="btn">Пропустити</span><span class="btn primary">Так, допоможіть</span></div>
-        </div>
-        </div>
-      </li>
-      <li class="tl-step">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <div class="tl-meta"><span class="tl-num">Крок 2</span><span class="tl-tag">Послуги</span></div>
-          <h3>Додай свої послуги</h3>
-          <p>У вкладці «Статистика» відкрий «Мої послуги» й натисни «+». Впиши, що ти робиш, і ціну — під час запису вона підставиться сама.</p>
-        </div>
-        <div class="tl-visual" aria-hidden="true">
-        <div class="tl-panel">
-          <b class="tl-ptitle">Мої послуги</b>
-          <div class="tl-li"><span>Манікюр гель-лак</span><b>160 zł</b></div><div class="tl-li"><span>Френч</span><b>150 zł</b></div><div class="tl-li"><span>Стрижка й укладка</span><b>130 zł</b></div>
-          <div class="tl-add">+ Додати послугу</div>
-        </div>
-        </div>
-      </li>
-      <li class="tl-step">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <div class="tl-meta"><span class="tl-num">Крок 3</span><span class="tl-tag">Клієнти</span></div>
-          <h3>Додай клієнтів</h3>
-          <p>У вкладці «Клієнти» натисни «+»: нік в Instagram, ім’я й телефон. Історія записів збирається поруч, а написати чи подзвонити можна одним дотиком.</p>
-        </div>
-        <div class="tl-visual" aria-hidden="true">
-        <div class="tl-panel">
-          <b class="tl-ptitle">Новий клієнт</b>
-          <div class="tl-field"><small>Нік в Instagram</small><span>@nastia</span></div>
-          <div class="tl-field"><small>Ім’я</small><span>Анастасія</span></div>
-          <div class="tl-field"><small>Телефон</small><span>+48 ___ ___ ___</span></div>
-          <div class="btn primary tl-full">Додати</div>
-        </div>
-        <div class="tl-bubble"><i class="tl-av">A</i><span><b>Анастасія</b><em>Instagram</em><br>Привіт! Можна записатись на френч?</span></div>
-        </div>
-      </li>
-      <li class="tl-step">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <div class="tl-meta"><span class="tl-num">Крок 4</span><span class="tl-tag">Вікна</span></div>
-          <h3>Відкрий вільні вікна</h3>
-          <p>У «Розкладі» натисни «+» й обери дні та години, коли приймаєш, — вільні вікна з’являться на весь місяць.</p>
-        </div>
-        <div class="tl-visual" aria-hidden="true">
-        <div class="tl-panel">
-          <div class="chips days"><span class="chip on">Пн</span><span class="chip on">Вт</span><span class="chip">Ср</span><span class="chip on">Чт</span><span class="chip on">Пт</span><span class="chip">Сб</span><span class="chip">Нд</span></div>
-          <div class="demo-label">Години</div>
-          <div class="chips"><span class="chip on">9:00</span><span class="chip on">11:00</span><span class="chip">12:00</span><span class="chip on">14:00</span><span class="chip">15:00</span><span class="chip on">17:00</span><span class="chip">18:00</span><span class="chip">19:00</span></div>
-          <div class="btn primary tl-full">Додати вікна</div>
-        </div>
-        </div>
-      </li>
-      <li class="tl-step">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <div class="tl-meta"><span class="tl-num">Крок 5</span><span class="tl-tag">Графік</span></div>
-          <h3>Надішли графік</h3>
-          <p>Натисни «Надіслати графік» — YOi збере вільні вікна в готовий текст. Скопіюй у Direct чи сторіс або надішли клієнту напряму.</p>
-        </div>
-        <div class="tl-visual" aria-hidden="true">
-        <div class="tl-panel">
-          <div class="demo-label">Надіслати графік · Листопад</div>
-          <div class="message">3.11-9:00/11:00/14:00/17:00<br>5.11-17:00<br>10.11-9:00/11:00/14:00</div>
-          <div class="buttons"><span class="btn">Скопіювати</span><span class="btn primary">Надіслати</span></div>
-        </div>
-        <div class="tl-bubble"><i class="tl-av">A</i><span><b>Анастасія</b><em>Instagram</em><br>Хочу на 14:00 у вівторок!</span></div>
-        </div>
-      </li>
-      <li class="tl-step">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <div class="tl-meta"><span class="tl-num">Крок 6</span><span class="tl-tag">Запис</span></div>
-          <h3>Запиши клієнта</h3>
-          <p>Торкнись вільного віконця, обери клієнта й послугу — і запис готовий.</p>
-        </div>
-        <div class="tl-visual" aria-hidden="true">
-        <div class="tl-panel">
-          <div class="row free"><time>14:00</time><span>Вільно</span></div>
-          <span class="arrow">↓</span>
-          <div class="row"><time>14:00</time><span><b>Анастасія</b><small>Френч · 150 zł</small></span></div>
-          <div class="tl-toast">✓ Запис додано</div>
-        </div>
-        </div>
-      </li>
-      <li class="tl-step tl-done">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <h3>Все готово!</h3>
-          <p>Послуги, клієнти й вікна на місці. Можна приймати записи.</p>
-        </div>
-      </li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="features" id="features">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Усе для роботи <span class="rose">за записом</span></h2>
-        <p>Для майстрів манікюру, барберів, масажистів, тренерів, репетиторів — для всіх, до кого записуються.</p>
-      </div>
-      <div class="grid grid-2">
-        <div class="card feature">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
-          <h3>Розклад по днях</h3>
-          <p>Записи, вільні вікна й особисті справи — на одному екрані, тиждень гортається свайпом.</p>
-        </div>
-        <div class="card feature">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.7"/></svg></div>
-          <h3>База клієнтів</h3>
-          <p>Телефон, Instagram та історія записів кожного клієнта. Написати чи подзвонити — одним дотиком.</p>
-        </div>
-        <div class="card feature">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="8" cy="8" r="1.5"/></svg></div>
-          <h3>Послуги з цінами</h3>
-          <p>Твій прайс у застосунку, у твоєму порядку. Ціна запису підставляється сама.</p>
-        </div>
-        <div class="card feature">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
-          <h3>Особисті плани</h3>
-          <p>Спортзал, лікар, вихідний — у тому ж календарі. YOi попередить, якщо вікно на них накладається.</p>
-        </div>
-        <div class="card feature">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></div>
-          <h3>Перенесення й скасування</h3>
-          <p>Клієнт попросив інший день — переносиш запис у вільне вікно за пару секунд.</p>
-        </div>
-        <div class="card feature">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div>
-          <h3>Статистика місяця</h3>
-          <p>Дохід і кількість записів — і порівняння з минулим місяцем.</p>
-        </div>
-      </div>
+      <nav class="tut-nav" aria-label="Розділи туторіалу"><a href="#tut-week">Розклад</a><a href="#tut-add-windows">Вікна</a><a href="#tut-add-plan">Плани</a><a href="#tut-send">Графік</a><a href="#tut-clients">Клієнти</a><a href="#tut-stats">Статистика</a><a href="#tut-services">Налаштування</a></nav>
+      <article class="tut-step" id="tut-week">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Крок 1</span><span class="tut-tag">Розклад</span></div><h3>Твій тиждень на одному екрані</h3><p>Відкриваєш YOi — і одразу бачиш, хто в тебе сьогодні й завтра, о котрій і на що.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/week.webp" width="600" height="1302" loading="lazy" alt="Екран YOi: Твій тиждень на одному екрані"></div>
+          <ol class="tut-notes">
+            <li data-x="75.4" data-y="11">Надіслати вільні вікна клієнтам</li>
+            <li data-x="89.5" data-y="11">Додати вікна чи особисті плани</li>
+            <li data-x="72" data-y="17.9">Тиждень або місяць</li>
+            <li data-x="38.5" data-y="31.6">Сьогодні — в рамці. Тижні гортаються свайпом</li>
+            <li data-x="78.6" data-y="42">Запис: клієнт, послуга й ціна</li>
+            <li data-x="27.6" data-y="75.4">Твої особисті плани поруч із записами</li>
+            <li data-x="50" data-y="85.9">Швидкий запис — навіть на минулий день</li>
+          </ol>
+        </figure>
+      </article>
+      <article class="tut-step" id="tut-month">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Крок 2</span><span class="tut-tag">Розклад</span></div><h3>Увесь місяць — однією таблицею</h3><p>Перемкни на «Місяць»: кожен рядок — день, кожна клітинка — запис, план чи вільне вікно.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/month.webp" width="600" height="1302" loading="lazy" alt="Екран YOi: Увесь місяць — однією таблицею"></div>
+          <ol class="tut-notes">
+            <li data-x="90.6" data-y="24">Інші місяці</li>
+            <li data-x="8" data-y="35.3">Сьогоднішній день</li>
+            <li data-x="33.6" data-y="42.3">Запис із клієнтом</li>
+            <li data-x="73.2" data-y="57.5">Вільне вікно — пунктиром</li>
+            <li data-x="29" data-y="72.3">Особистий план</li>
+          </ol>
+        </figure>
+      </article>
+      <article class="tut-step" id="tut-add-windows">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Крок 3</span><span class="tut-tag">Вікна</span></div><h3>Відкрий вільні вікна на місяць</h3><p>Натисни «+» у розкладі. Познач дні й години, коли приймаєш, — і вікна з’являться на всі обрані дні одразу.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/add-windows.webp" width="600" height="1302" loading="lazy" alt="Екран YOi: Відкрий вільні вікна на місяць"></div>
+          <ol class="tut-notes">
+            <li data-x="30" data-y="12.2">«Вікна» — час для клієнтів</li>
+            <li data-x="38.3" data-y="47.7">Познач дні — скільки хочеш</li>
+            <li data-x="19" data-y="69.6">Обери години прийому</li>
+            <li data-x="50" data-y="82.7">Свій час, якщо треба нестандартний</li>
+            <li data-x="70.2" data-y="90.5">YOi сам рахує, скільки вікон додасться</li>
+          </ol>
+        </figure>
+      </article>
+      <article class="tut-step" id="tut-add-plan">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Крок 4</span><span class="tut-tag">Плани</span></div><h3>Додай свої справи</h3><p>Спортзал, англійська, лікар — у вкладці «Мої плани» того ж вікна. Вони стоять у розкладі поруч із записами, і YOi попередить, якщо вікно на них накладається.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/add-plan.webp" width="600" height="1302" loading="lazy" alt="Екран YOi: Додай свої справи"></div>
+          <ol class="tut-notes">
+            <li data-x="70" data-y="12.2">«Мої плани» — час для себе</li>
+            <li data-x="38.3" data-y="42.3">Обери день</li>
+            <li data-x="15.3" data-y="64.5">Емодзі для плану</li>
+            <li data-x="56.7" data-y="64.5">Або впиши свій план</li>
+            <li data-x="29.2" data-y="76.2">Початок і кінець</li>
+          </ol>
+        </figure>
+      </article>
+      <article class="tut-step" id="tut-send">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Крок 5</span><span class="tut-tag">Графік</span></div><h3>Надішли графік за секунду</h3><p>Натисни літачок у розкладі. YOi сам збере всі вільні вікна місяця в готовий текст — більше не треба переписувати години кожному.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/send.webp" width="600" height="1302" loading="lazy" alt="Екран YOi: Надішли графік за секунду"></div>
+          <ol class="tut-notes">
+            <li data-x="72.5" data-y="23.2">Мова: українська, польська чи англійська</li>
+            <li data-x="84.7" data-y="23.2">Вигляд повідомлення</li>
+            <li data-x="84.7" data-y="30.2">Графік на наступний місяць</li>
+            <li data-x="40" data-y="52">Готовий текст із вільними вікнами</li>
+            <li data-x="29.2" data-y="72.4">Скопіюй у Direct чи сторіс</li>
+            <li data-x="70.8" data-y="72.4">Або надішли клієнту напряму</li>
+          </ol>
+        </figure>
+      </article>
+      <article class="tut-step" id="tut-message-look">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Крок 6</span><span class="tut-tag">Графік</span></div><h3>Зроби повідомлення своїм</h3><p>Свій заголовок, свій підпис і формат рядків — і графік звучить по-твоєму.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/message-look.webp" width="600" height="1302" loading="lazy" alt="Екран YOi: Зроби повідомлення своїм"></div>
+          <ol class="tut-notes">
+            <li data-x="85.8" data-y="19.8">Мова повідомлення</li>
+            <li data-x="40" data-y="29.5">Заголовок</li>
+            <li data-x="60" data-y="40.2">Підпис у кінці</li>
+            <li data-x="40" data-y="57">Так його побачить клієнт</li>
+            <li data-x="50" data-y="71.2">Чотири формати рядків</li>
+          </ol>
+        </figure>
+      </article>
+      <article class="tut-step" id="tut-clients">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Крок 7</span><span class="tut-tag">Клієнти</span></div><h3>Усі клієнти під рукою</h3><p>Нік в Instagram, ім’я й телефон — в одній базі. Торкнись клієнта, і побачиш історію записів.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/clients.webp" width="600" height="1302" loading="lazy" alt="Екран YOi: Усі клієнти під рукою"></div>
+          <ol class="tut-notes">
+            <li data-x="89.5" data-y="11">Новий клієнт</li>
+            <li data-x="13.4" data-y="15.3">Скільки в тебе клієнтів</li>
+            <li data-x="50" data-y="21.5">Пошук за ніком, ім’ям чи телефоном</li>
+            <li data-x="86.5" data-y="33.5">Написати в один дотик</li>
+            <li data-x="36.8" data-y="51.4">Торкнись — історія записів</li>
+          </ol>
+        </figure>
+      </article>
+      <article class="tut-step" id="tut-stats">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Крок 8</span><span class="tut-tag">Статистика</span></div><h3>Твій місяць у цифрах</h3><p>Дохід, візити й вільні вікна рахуються самі — без калькулятора й зошита.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/stats.webp" width="600" height="1302" loading="lazy" alt="Екран YOi: Твій місяць у цифрах"></div>
+          <ol class="tut-notes">
+            <li data-x="9.2" data-y="17.4">Попередні місяці</li>
+            <li data-x="89.5" data-y="11">Профіль і налаштування</li>
+            <li data-x="50" data-y="30.8">Дохід і порівняння з минулим місяцем</li>
+            <li data-x="61.9" data-y="41.3">Очікуваний дохід за місяць</li>
+            <li data-x="14.2" data-y="77.3">Наскільки заповнений місяць</li>
+            <li data-x="56.9" data-y="77.3">Скільки вікон ще вільно</li>
+          </ol>
+        </figure>
+      </article>
+      <article class="tut-step" id="tut-services">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Крок 9</span><span class="tut-tag">Послуги</span></div><h3>Твій прайс у застосунку</h3><p>У «Статистиці» відкрий «Мої послуги». Коли записуєш клієнта, ціна підставиться сама.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/services.webp" width="600" height="1302" loading="lazy" alt="Екран YOi: Твій прайс у застосунку"></div>
+          <ol class="tut-notes">
+            <li data-x="89.5" data-y="17.2">Додай послугу</li>
+            <li data-x="30" data-y="49.4">Свої назви — як у твоєму прайсі</li>
+            <li data-x="73" data-y="30.2">Ціна для запису</li>
+            <li data-x="88.5" data-y="39.8">Перетягни, щоб змінити порядок</li>
+          </ol>
+        </figure>
+      </article>
+      <article class="tut-step" id="tut-plans">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Крок 10</span><span class="tut-tag">Плани</span></div><h3>Шаблони твоїх планів</h3><p>«Мої плани» зберігають усе, що ти ставиш собі в календар. Торкнись плану — побачиш його історію.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/plans.webp" width="600" height="1302" loading="lazy" alt="Екран YOi: Шаблони твоїх планів"></div>
+          <ol class="tut-notes">
+            <li data-x="90.5" data-y="9.6">Новий план</li>
+            <li data-x="12.9" data-y="34.3">Емодзі й назва</li>
+            <li data-x="50" data-y="61.8">Торкнись — побачиш історію</li>
+          </ol>
+        </figure>
+      </article>
+      <article class="tut-step" id="tut-profile">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Крок 11</span><span class="tut-tag">Профіль</span></div><h3>Налаштуй під себе</h3><p>Тема, валюта, календар iPhone і акаунт — у профілі. Він відкривається з «Статистики».</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/profile.webp" width="600" height="1302" loading="lazy" alt="Екран YOi: Налаштуй під себе"></div>
+          <ol class="tut-notes">
+            <li data-x="21.7" data-y="43.5">Світла, темна або як у системі</li>
+            <li data-x="78" data-y="55.2">Валюта: zł, ₴, $ чи €</li>
+            <li data-x="50" data-y="69.6">YOi лише читає календар iPhone, щоб клієнт не потрапив на зайнятий час</li>
+            <li data-x="30" data-y="86.2">Пароль, вихід, видалення акаунта</li>
+          </ol>
+        </figure>
+      </article>
     </div>
   </section>
 

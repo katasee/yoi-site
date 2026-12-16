@@ -1,0 +1,50 @@
+/* Tutorial: real app screens with arrows */
+.tut-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 56px; }
+.tut-nav a { padding: 8px 16px; border-radius: 999px; background: var(--card); box-shadow: inset 0 0 0 1px var(--rim); color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; transition: color .15s, background .15s; }
+.tut-nav a:hover { color: var(--ink); background: var(--raised); }
+
+.tut-step { display: grid; gap: 28px; padding: 0 0 88px; scroll-margin-top: calc(var(--bar-h) + 24px); }
+.tut-step:last-child { padding-bottom: 0; }
+.tut-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.tut-num { font-size: 16px; font-weight: 700; color: var(--muted); }
+.tut-tag { padding: 5px 12px; border-radius: 999px; background: rgba(215, 173, 181, .12); color: var(--rose); font-size: 13px; font-weight: 600; }
+.tut-text h3 { font-size: clamp(28px, 3.2vw, 38px); margin-bottom: 14px; }
+.tut-text p { color: var(--muted); font-size: 17px; max-width: 28em; }
+
+.tut-fig { position: relative; margin: 0; }
+.tut-phone { position: relative; width: min(100%, 300px); margin: 0 auto; padding: 9px; border-radius: 46px; background: linear-gradient(160deg, #3a3038, #151015 45%, #2a2229); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 80px rgba(0, 0, 0, .55), 0 0 120px rgba(107, 52, 66, .25); }
+.tut-phone img { width: 100%; height: auto; border-radius: 38px; background: var(--bg); }
+.tut-pin { position: absolute; z-index: 2; display: grid; place-items: center; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--rose); color: var(--bg); font-size: 12px; font-weight: 700; font-style: normal; line-height: 1; box-shadow: 0 0 0 4px rgba(215, 173, 181, .28), 0 4px 12px rgba(0, 0, 0, .5); }
+.tut-pin::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--rose); opacity: 0; }
+.tut-fig.in .tut-pin::after { animation: tut-ping 2.4s ease-out infinite; animation-delay: var(--d, 0ms); }
+@keyframes tut-ping { 0% { transform: scale(.8); opacity: .8; } 70%, 100% { transform: scale(2); opacity: 0; } }
+
+.tut-notes { list-style: none; counter-reset: n; margin: 26px auto 0; padding: 0; max-width: 420px; display: grid; gap: 10px; }
+.tut-notes li { counter-increment: n; position: relative; padding-left: 36px; font-size: 15px; line-height: 1.4; color: var(--ink); }
+.tut-notes li::before { content: counter(n); position: absolute; left: 0; top: -1px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--rose); color: var(--bg); font-size: 12px; font-weight: 700; }
+.tut-lines { display: none; }
+
+/* Desktop: notes sit on both sides of the phone with arrows */
+@media (min-width: 980px) {
+  .tut-step { grid-template-columns: 280px minmax(0, 1fr); gap: 32px; align-items: center; padding-bottom: 120px; }
+  .tut-fig.laid { min-height: 660px; }
+  .tut-fig.laid .tut-phone { width: 310px; }
+  .tut-fig.laid .tut-pin { width: 12px; height: 12px; margin: -6px 0 0 -6px; font-size: 0; box-shadow: 0 0 0 3px rgba(11, 8, 11, .55), 0 0 0 7px rgba(215, 173, 181, .25); }
+  .tut-fig.laid .tut-notes { position: absolute; inset: 0; margin: 0; max-width: none; display: block; pointer-events: none; }
+  .tut-fig.laid .tut-notes li { position: absolute; width: var(--w); transform: translateY(-50%); padding: 0; font-size: 14.5px; color: var(--ink); }
+  .tut-fig.laid .tut-notes li::before { display: none; }
+  .tut-fig.laid .tut-notes li.l { text-align: right; }
+  .tut-fig.laid .tut-notes li b { color: var(--rose); margin-right: 6px; }
+  .tut-fig.laid .tut-notes li.l b { margin: 0 0 0 6px; }
+  .tut-fig.laid .tut-lines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
+  .tut-lines path { fill: none; stroke: var(--rose); stroke-width: 1.5; stroke-linecap: round; opacity: .85; }
+  .tut-lines circle { fill: var(--rose); }
+  .tut-fig.laid .tut-notes li, .tut-lines path, .tut-lines circle { transition: opacity .5s ease, stroke-dashoffset .7s ease; transition-delay: var(--d, 0ms); }
+  .tut-fig.laid:not(.in) .tut-notes li, .tut-fig.laid:not(.in) .tut-lines circle { opacity: 0; }
+  .tut-fig.laid:not(.in) .tut-lines path { stroke-dashoffset: var(--len); }
+  .tut-lines path { stroke-dasharray: var(--len); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tut-fig .tut-notes li, .tut-lines path, .tut-lines circle { opacity: 1 !important; stroke-dashoffset: 0 !important; }
+  .tut-fig.in .tut-pin::after { animation: none; }
+}

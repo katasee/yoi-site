@@ -24,9 +24,11 @@
 <link rel="preload" href="../fonts/ElmsSans-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="../style.css?v=10">
 <link rel="stylesheet" href="../story/story.css?v=2">
+<link rel="stylesheet" href="../tutorial.css?v=1">
 <script src="../reveal.js?v=9" defer></script>
 <script src="../story/screens-en.js?v=1" defer></script>
 <script src="../story/story.js?v=2" defer></script>
+<script src="../tutorial.js?v=1" defer></script>
 </head>
 <body>
 
@@ -35,7 +37,6 @@
       <a class="wordmark" href="./"><img src="../img/icon.png" alt="">YOi</a>
       <nav class="menu" aria-label="Menu">
         <a href="#how">How it works</a>
-        <a href="#features">Features</a>
         <a href="#privacy">Privacy</a>
       </nav>
       <div class="top-right"><nav class="lang" aria-label="Language">
@@ -160,163 +161,156 @@
     </div>
   </section>
 
-  <section class="how" id="how">
+  <section class="tut" id="how">
     <div class="wrap">
       <div class="section-head">
-        <h2>How it works</h2>
-        <p>YOi walks you through these steps the first time you open the app.</p>
+        <h2>How it <span class="rose">works</span></h2>
+        <p>Real YOi screens, with arrows showing what to tap where.</p>
       </div>
-      <div class="tl">
-        <span class="tl-line" aria-hidden="true"><span class="tl-fill"></span></span>
-        <ol class="tl-list">
-      <li class="tl-step">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <div class="tl-meta"><span class="tl-num">Step 1</span><span class="tl-tag">Start</span></div>
-          <h3>Sign in and pick your currency</h3>
-          <p>Continue with Apple, Google or email and you’re straight in. The first card offers to set things up together and asks for your currency: zł, ₴, $ or €.</p>
-        </div>
-        <div class="tl-visual" aria-hidden="true">
-        <div class="tl-panel">
-          <b class="tl-ptitle">Welcome to YOi!</b>
-          <p class="tl-pmuted">Shall we set the app up together?</p>
-          <div class="demo-label">Step 1: choose your currency</div>
-          <div class="tl-cur"><span class="chip on">PLN</span><span class="chip">UAH</span><span class="chip">USD</span><span class="chip">EUR</span></div>
-          <div class="buttons"><span class="btn">Skip</span><span class="btn primary">Yes, help me</span></div>
-        </div>
-        </div>
-      </li>
-      <li class="tl-step">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <div class="tl-meta"><span class="tl-num">Step 2</span><span class="tl-tag">Services</span></div>
-          <h3>Add your services</h3>
-          <p>In the Stats tab, open “My Services” and tap “+”. Write what you do and the price — when you book, it fills itself in.</p>
-        </div>
-        <div class="tl-visual" aria-hidden="true">
-        <div class="tl-panel">
-          <b class="tl-ptitle">My Services</b>
-          <div class="tl-li"><span>Gel manicure</span><b>160 zł</b></div><div class="tl-li"><span>French</span><b>150 zł</b></div><div class="tl-li"><span>Cut & style</span><b>130 zł</b></div>
-          <div class="tl-add">+ Add service</div>
-        </div>
-        </div>
-      </li>
-      <li class="tl-step">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <div class="tl-meta"><span class="tl-num">Step 3</span><span class="tl-tag">Clients</span></div>
-          <h3>Add your clients</h3>
-          <p>In the Clients tab, tap “+”: Instagram handle, name and phone. The booking history builds up next to it, and you can message or call in one tap.</p>
-        </div>
-        <div class="tl-visual" aria-hidden="true">
-        <div class="tl-panel">
-          <b class="tl-ptitle">New client</b>
-          <div class="tl-field"><small>Instagram handle</small><span>@nastia</span></div>
-          <div class="tl-field"><small>Name</small><span>Anastasia</span></div>
-          <div class="tl-field"><small>Phone</small><span>+48 ___ ___ ___</span></div>
-          <div class="btn primary tl-full">Add</div>
-        </div>
-        <div class="tl-bubble"><i class="tl-av">A</i><span><b>Anastasia</b><em>Instagram</em><br>Hi! Can I book a French manicure?</span></div>
-        </div>
-      </li>
-      <li class="tl-step">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <div class="tl-meta"><span class="tl-num">Step 4</span><span class="tl-tag">Windows</span></div>
-          <h3>Open free windows</h3>
-          <p>In Schedule, tap “+” and pick the days and hours you work — free windows appear for the whole month.</p>
-        </div>
-        <div class="tl-visual" aria-hidden="true">
-        <div class="tl-panel">
-          <div class="chips days"><span class="chip on">Mo</span><span class="chip on">Tu</span><span class="chip">We</span><span class="chip on">Th</span><span class="chip on">Fr</span><span class="chip">Sa</span><span class="chip">Su</span></div>
-          <div class="demo-label">Hours</div>
-          <div class="chips"><span class="chip on">9:00</span><span class="chip on">11:00</span><span class="chip">12:00</span><span class="chip on">14:00</span><span class="chip">15:00</span><span class="chip on">17:00</span><span class="chip">18:00</span><span class="chip">19:00</span></div>
-          <div class="btn primary tl-full">Add slots</div>
-        </div>
-        </div>
-      </li>
-      <li class="tl-step">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <div class="tl-meta"><span class="tl-num">Step 5</span><span class="tl-tag">Schedule</span></div>
-          <h3>Send your schedule</h3>
-          <p>Tap “Send schedule” and YOi turns your free windows into a ready text. Copy it to DMs or stories, or send it straight to a client.</p>
-        </div>
-        <div class="tl-visual" aria-hidden="true">
-        <div class="tl-panel">
-          <div class="demo-label">Send schedule · November</div>
-          <div class="message">3.11-9:00/11:00/14:00/17:00<br>5.11-17:00<br>10.11-9:00/11:00/14:00</div>
-          <div class="buttons"><span class="btn">Copy</span><span class="btn primary">Send</span></div>
-        </div>
-        <div class="tl-bubble"><i class="tl-av">A</i><span><b>Anastasia</b><em>Instagram</em><br>I’d like 14:00 on Tuesday!</span></div>
-        </div>
-      </li>
-      <li class="tl-step">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <div class="tl-meta"><span class="tl-num">Step 6</span><span class="tl-tag">Booking</span></div>
-          <h3>Book your client</h3>
-          <p>Tap a free window, pick the client and the service — the booking is done.</p>
-        </div>
-        <div class="tl-visual" aria-hidden="true">
-        <div class="tl-panel">
-          <div class="row free"><time>14:00</time><span>Free</span></div>
-          <span class="arrow">↓</span>
-          <div class="row"><time>14:00</time><span><b>Anastasia</b><small>French · 150 zł</small></span></div>
-          <div class="tl-toast">✓ Booking added</div>
-        </div>
-        </div>
-      </li>
-      <li class="tl-step tl-done">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <h3>All set!</h3>
-          <p>Services, clients and windows are in place. You can take bookings.</p>
-        </div>
-      </li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="features" id="features">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Everything for working <span class="rose">by appointment</span></h2>
-        <p>For nail artists, barbers, massage therapists, trainers, tutors: anyone people book.</p>
-      </div>
-      <div class="grid grid-2">
-        <div class="card feature">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
-          <h3>Day-by-day schedule</h3>
-          <p>Bookings, free windows and your own plans on one screen. Swipe to move through the week.</p>
-        </div>
-        <div class="card feature">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.7"/></svg></div>
-          <h3>Client base</h3>
-          <p>Phone, Instagram and booking history for every client. Message or call with one tap.</p>
-        </div>
-        <div class="card feature">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="8" cy="8" r="1.5"/></svg></div>
-          <h3>Services and prices</h3>
-          <p>Your price list in the app, in your order. A booking picks up the price by itself.</p>
-        </div>
-        <div class="card feature">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
-          <h3>Personal plans</h3>
-          <p>Gym, doctor, a day off, all in the same calendar. YOi warns you when a window clashes with one.</p>
-        </div>
-        <div class="card feature">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></div>
-          <h3>Reschedule and cancel</h3>
-          <p>A client asks for another day? Move the booking to a free window in seconds.</p>
-        </div>
-        <div class="card feature">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div>
-          <h3>Monthly stats</h3>
-          <p>Income and number of bookings, compared with last month.</p>
-        </div>
-      </div>
+      <nav class="tut-nav" aria-label="Tutorial sections"><a href="#tut-week">Schedule</a><a href="#tut-add-windows">Windows</a><a href="#tut-add-plan">Plans</a><a href="#tut-send">Send</a><a href="#tut-clients">Clients</a><a href="#tut-stats">Stats</a><a href="#tut-services">Settings</a></nav>
+      <article class="tut-step" id="tut-week">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Step 1</span><span class="tut-tag">Schedule</span></div><h3>Your week on one screen</h3><p>Open YOi and you see who is coming today and tomorrow, at what time and for what.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/week.webp" width="600" height="1302" loading="lazy" alt="YOi screen: Your week on one screen"></div>
+          <ol class="tut-notes">
+            <li data-x="75.4" data-y="11">Send your free windows to clients</li>
+            <li data-x="89.5" data-y="11">Add windows or personal plans</li>
+            <li data-x="72" data-y="17.9">Week or month view</li>
+            <li data-x="38.5" data-y="31.6">Today is outlined. Swipe between weeks</li>
+            <li data-x="78.6" data-y="42">A booking: client, service and price</li>
+            <li data-x="27.6" data-y="75.4">Your personal plans next to bookings</li>
+            <li data-x="50" data-y="85.9">Quick add, even for a past day</li>
+          </ol>
+        </figure>
+      </article>
+      <article class="tut-step" id="tut-month">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Step 2</span><span class="tut-tag">Schedule</span></div><h3>The whole month in one table</h3><p>Switch to Month: every row is a day, every cell a booking, a plan or a free window.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/month.webp" width="600" height="1302" loading="lazy" alt="YOi screen: The whole month in one table"></div>
+          <ol class="tut-notes">
+            <li data-x="90.6" data-y="24">Other months</li>
+            <li data-x="8" data-y="35.3">Today</li>
+            <li data-x="33.6" data-y="42.3">A booked client</li>
+            <li data-x="73.2" data-y="57.5">A free window is dashed</li>
+            <li data-x="29" data-y="72.3">A personal plan</li>
+          </ol>
+        </figure>
+      </article>
+      <article class="tut-step" id="tut-add-windows">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Step 3</span><span class="tut-tag">Windows</span></div><h3>Open free windows for the month</h3><p>Tap “+” on the Schedule. Mark the days and hours you work, and the windows appear on all of those days at once.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/add-windows.webp" width="600" height="1302" loading="lazy" alt="YOi screen: Open free windows for the month"></div>
+          <ol class="tut-notes">
+            <li data-x="30" data-y="12.2">Windows are time for clients</li>
+            <li data-x="38.3" data-y="47.7">Tap as many days as you like</li>
+            <li data-x="19" data-y="69.6">Pick your hours</li>
+            <li data-x="50" data-y="82.7">Add a custom time if you need one</li>
+            <li data-x="70.2" data-y="90.5">YOi counts the windows for you</li>
+          </ol>
+        </figure>
+      </article>
+      <article class="tut-step" id="tut-add-plan">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Step 4</span><span class="tut-tag">Plans</span></div><h3>Add your own plans</h3><p>Gym, English class, the doctor: add them on the My plans tab of the same sheet. They sit in your schedule next to bookings, and YOi warns you if a window overlaps them.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/add-plan.webp" width="600" height="1302" loading="lazy" alt="YOi screen: Add your own plans"></div>
+          <ol class="tut-notes">
+            <li data-x="70" data-y="12.2">My plans is time for you</li>
+            <li data-x="38.3" data-y="42.3">Pick a day</li>
+            <li data-x="15.3" data-y="64.5">An emoji for the plan</li>
+            <li data-x="56.7" data-y="64.5">Or type your own</li>
+            <li data-x="29.2" data-y="76.2">Start and end</li>
+          </ol>
+        </figure>
+      </article>
+      <article class="tut-step" id="tut-send">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Step 5</span><span class="tut-tag">Schedule</span></div><h3>Send your schedule in a second</h3><p>Tap the paper plane on the Schedule. YOi gathers every free window of the month into a ready message, so you stop retyping your hours for everyone.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/send.webp" width="600" height="1302" loading="lazy" alt="YOi screen: Send your schedule in a second"></div>
+          <ol class="tut-notes">
+            <li data-x="72.5" data-y="23.2">Language: Ukrainian, Polish or English</li>
+            <li data-x="84.7" data-y="23.2">Message look</li>
+            <li data-x="84.7" data-y="30.2">Next month’s schedule</li>
+            <li data-x="40" data-y="52">A ready text with your free windows</li>
+            <li data-x="29.2" data-y="72.4">Copy it into Direct or stories</li>
+            <li data-x="70.8" data-y="72.4">Or send it straight to a client</li>
+          </ol>
+        </figure>
+      </article>
+      <article class="tut-step" id="tut-message-look">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Step 6</span><span class="tut-tag">Schedule</span></div><h3>Make the message yours</h3><p>Your own header, your own sign-off and the line format you like, so the schedule sounds like you.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/message-look.webp" width="600" height="1302" loading="lazy" alt="YOi screen: Make the message yours"></div>
+          <ol class="tut-notes">
+            <li data-x="85.8" data-y="19.8">Message language</li>
+            <li data-x="40" data-y="29.5">Header</li>
+            <li data-x="60" data-y="40.2">Sign-off</li>
+            <li data-x="40" data-y="57">What the client will see</li>
+            <li data-x="50" data-y="71.2">Four line formats</li>
+          </ol>
+        </figure>
+      </article>
+      <article class="tut-step" id="tut-clients">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Step 7</span><span class="tut-tag">Clients</span></div><h3>All your clients at hand</h3><p>Instagram handle, name and phone in one list. Tap a client to see their booking history.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/clients.webp" width="600" height="1302" loading="lazy" alt="YOi screen: All your clients at hand"></div>
+          <ol class="tut-notes">
+            <li data-x="89.5" data-y="11">New client</li>
+            <li data-x="13.4" data-y="15.3">How many clients you have</li>
+            <li data-x="50" data-y="21.5">Search by handle, name or phone</li>
+            <li data-x="86.5" data-y="33.5">Message in one tap</li>
+            <li data-x="36.8" data-y="51.4">Tap for booking history</li>
+          </ol>
+        </figure>
+      </article>
+      <article class="tut-step" id="tut-stats">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Step 8</span><span class="tut-tag">Stats</span></div><h3>Your month in numbers</h3><p>Revenue, visits and free windows add up by themselves, no calculator or notebook.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/stats.webp" width="600" height="1302" loading="lazy" alt="YOi screen: Your month in numbers"></div>
+          <ol class="tut-notes">
+            <li data-x="9.2" data-y="17.4">Previous months</li>
+            <li data-x="89.5" data-y="11">Profile and settings</li>
+            <li data-x="50" data-y="30.8">Revenue vs last month</li>
+            <li data-x="61.9" data-y="41.3">Expected revenue for the month</li>
+            <li data-x="14.2" data-y="77.3">How booked the month is</li>
+            <li data-x="56.9" data-y="77.3">Free windows left</li>
+          </ol>
+        </figure>
+      </article>
+      <article class="tut-step" id="tut-services">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Step 9</span><span class="tut-tag">Services</span></div><h3>Your price list in the app</h3><p>Open My Services from Stats. When you book a client, the price fills in by itself.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/services.webp" width="600" height="1302" loading="lazy" alt="YOi screen: Your price list in the app"></div>
+          <ol class="tut-notes">
+            <li data-x="89.5" data-y="17.2">Add a service</li>
+            <li data-x="30" data-y="49.4">Your own names, as in your price list</li>
+            <li data-x="73" data-y="30.2">The price for the booking</li>
+            <li data-x="88.5" data-y="39.8">Drag to reorder</li>
+          </ol>
+        </figure>
+      </article>
+      <article class="tut-step" id="tut-plans">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Step 10</span><span class="tut-tag">Plans</span></div><h3>Templates for your plans</h3><p>My Plans keeps everything you put in your calendar for yourself. Tap a plan to see its history.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/plans.webp" width="600" height="1302" loading="lazy" alt="YOi screen: Templates for your plans"></div>
+          <ol class="tut-notes">
+            <li data-x="90.5" data-y="9.6">New plan</li>
+            <li data-x="12.9" data-y="34.3">Emoji and name</li>
+            <li data-x="50" data-y="61.8">Tap to see its history</li>
+          </ol>
+        </figure>
+      </article>
+      <article class="tut-step" id="tut-profile">
+        <div class="tut-text"><div class="tut-meta"><span class="tut-num">Step 11</span><span class="tut-tag">Profile</span></div><h3>Make it yours</h3><p>Theme, currency, your iPhone calendar and your account live in Profile, opened from Stats.</p></div>
+        <figure class="tut-fig">
+          <div class="tut-phone"><img src="../img/tutorial/profile.webp" width="600" height="1302" loading="lazy" alt="YOi screen: Make it yours"></div>
+          <ol class="tut-notes">
+            <li data-x="21.7" data-y="43.5">Light, dark or system</li>
+            <li data-x="78" data-y="55.2">Currency: zł, ₴, $ or €</li>
+            <li data-x="50" data-y="69.6">YOi only reads your iPhone calendar so no client lands on busy time</li>
+            <li data-x="30" data-y="86.2">Password, sign out, delete account</li>
+          </ol>
+        </figure>
+      </article>
     </div>
   </section>
 
