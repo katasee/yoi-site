@@ -154,10 +154,10 @@ button.rw{width:100%}@media(min-width:861px){.also{padding-right:calc(50% + 30px
 .mt u{font-size:11px;padding:6px 4px 0 5px}.mt>*{padding-inline:2px}.lk+.lk{font-size:11.5px}.mt .d b{font-size:12px}.sc .cal{row-gap:2px}
 @media(max-width:860px){li .pn .sc.real{height:612px}li .pn .sc.real .tb{position:absolute;left:34px;right:34px;bottom:14px;margin:0}}
 /* finale: chaos collapses into the icon, driven by scroll */
-.end.mess{height:205vh;padding:0}.end.mess::before{content:none}.pin{position:sticky;top:68px;height:calc(100vh - 68px);height:calc(100svh - 68px);overflow:hidden;display:grid}
+.end.mess{height:172vh;padding:0}.end.mess::before{content:none}.pin{position:sticky;top:68px;height:calc(100vh - 68px);height:calc(100svh - 68px);overflow:hidden;display:grid}
 .chs,.fin{grid-area:1/1;align-self:center}.chs{display:grid;justify-items:center;gap:26px}.chs h2{font-size:clamp(30px,4.6vw,60px)}.chs h2 span{display:block;color:var(--wine)}
 .fin{pointer-events:none}.fin a{pointer-events:auto}.ft9{display:grid;justify-items:center;gap:20px}.fin .mark{position:relative}.fin{position:relative}.fin::before{content:"";position:absolute;z-index:-1;left:50%;top:52px;width:min(860px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(134,73,91,.55),rgba(107,52,66,.18) 50%,transparent)}
-#pt{position:absolute;left:-54px;top:-54px;width:108px;height:108px;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle,#ffe9ee 0 6.5px,transparent 7.5px),radial-gradient(closest-side,rgba(255,194,208,.85),rgba(242,138,165,.4) 30%,rgba(242,138,165,0))}#pt,#mark,#ft9,#chs h2{will-change:transform,opacity}
+#pt{position:absolute;left:-54px;top:-54px;width:108px;height:108px;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle,#ffe9ee 0 6.5px,transparent 7.5px),radial-gradient(closest-side,rgba(255,194,208,.85),rgba(242,138,165,.4) 30%,rgba(242,138,165,0))}#pt,#mark,#ft9>*,#chs h2,#ring{will-change:transform,opacity}#ring{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:32px;border:2px solid #f28aa5;opacity:0;pointer-events:none}
 .box9,.in9{width:800px;height:410px}.box9{position:relative}.in9{position:absolute;left:0;top:0;transform-origin:0 0}
 .bit{position:absolute;left:0;top:0;text-align:left;will-change:transform}.bit>div{animation:bob 5s ease-in-out infinite;box-shadow:0 20px 44px rgba(0,0,0,.45)}.bit:nth-of-type(odd)>div{animation-delay:-2.4s}
 .n1{padding:16px 40px 20px 20px;border-radius:8px;background:#d7adb5;color:#150d11;font-size:28px;font-weight:700;line-height:1.3}.n1 small{display:block;font-size:14px;letter-spacing:.06em}
@@ -167,6 +167,7 @@ button.rw{width:100%}@media(min-width:861px){.also{padding-right:calc(50% + 30px
 .n5{padding:16px 26px;border-radius:99px;background:#2c262c;font-size:21px;font-weight:600;white-space:nowrap}.n5::before{content:"";display:inline-block;width:11px;height:11px;margin-right:12px;border-radius:50%;background:#ff5a5a}
 @media(max-width:860px){.in9{width:480px;height:505px;transform:scale(.72)}.box9{width:346px;height:364px}}
 @media(max-width:860px) and (max-height:740px){.box9{width:288px;height:303px}.in9{transform:scale(.6)}}
+@media(max-height:480px){.ft9{gap:8px}.fin .mark{width:64px;height:64px;margin-bottom:8px}.ft9 h2{font-size:26px}.box9{width:240px;height:170px}.in9{transform:scale(.33)}.chs{gap:10px}.chs h2{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.end.mess{height:auto}.pin{position:static;height:auto;padding:90px 0}.chs{display:none}.bit>div{animation:none}}
 #last{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 @media(min-width:861px){#vhome .pain{padding-top:176px}#vhome .sick{padding-top:176px}#vhome .steps{padding-top:190px}}
@@ -310,7 +311,7 @@ details li b{color:var(--ink);font-weight:600}.tip{margin:0 0 22px;padding:13px 
 <section class="vs" id="vs"><div class="w"><h2>Календар знає час. YOi знає клієнта</h2><div class="cmp" id="cmp"><table><thead><tr><td></td><th scope="col">Блокнот і Direct</th><th scope="col">Google Календар</th><th scope="col">Сервіс із каталогом</th><th scope="col">YOi</th></tr></thead><tbody><tr><th scope="row">Клієнт записується сам</th><td data-l="Блокнот">Ні</td><td data-l="Google">Так</td><td data-l="Каталог">Так</td><td data-l="YOi">Так, за твоїм посиланням</td></tr><tr><th scope="row">Як написати клієнту</th><td data-l="Блокнот">Шукаєш у чатах</td><td data-l="Google">На email із запису</td><td data-l="Каталог">Через сервіс</td><td data-l="YOi">Instagram, Telegram або телефон</td></tr><tr><th scope="row">Історія клієнта</th><td data-l="Блокнот">Гортаєш записи</td><td data-l="Google">Гортаєш події</td><td data-l="Каталог">Є</td><td data-l="YOi">Є, у картці клієнта</td></tr><tr><th scope="row">Дохід за місяць</th><td data-l="Блокнот">Рахуєш вручну</td><td data-l="Google">Рахуєш вручну</td><td data-l="Каталог">Рахується сам</td><td data-l="YOi">Рахується сам</td></tr><tr><th scope="row">Вільні вікна для Direct</th><td data-l="Блокнот">Пишеш вручну</td><td data-l="Google">Посилання на сторінку</td><td data-l="Каталог">Зазвичай посилання</td><td data-l="YOi">Готовий текст або посилання</td></tr><tr><th scope="row">Комісія за клієнта</th><td data-l="Блокнот">Немає</td><td data-l="Google">Немає</td><td data-l="Каталог">Буває за нових із каталогу</td><td data-l="YOi">Немає</td></tr><tr><th scope="row">Нові клієнти з каталогу</th><td data-l="Блокнот">Ні</td><td data-l="Google">Ні</td><td data-l="Каталог">Так</td><td data-l="YOi">Ні, лише твої клієнти</td></tr></tbody></table></div><p class="muted hon"><b>Чесно:</b> YOi не шукає нових клієнтів. Він наводить лад у роботі з тими, хто вже приходить до тебе або знаходить тебе в Instagram.</p></div></section>
 
 <section class="end mess" id="mess"><div class="pin" id="pin">
-<svg id="last" aria-hidden="true"><defs><linearGradient id="eg" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="300"><stop offset="0" stop-color="#a99bf5"/><stop offset="1" stop-color="#f28aa5"/></linearGradient></defs><path stroke="url(#eg)"/></svg><i id="pt" aria-hidden="true"></i><div class="chs" id="chs"><h2>Твій робочий графік <span>це хаос?</span></h2><div class="box9" aria-hidden="true"><div class="in9" id="in9">
+<svg id="last" aria-hidden="true"><defs><linearGradient id="eg" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="300"><stop offset="0" stop-color="#a99bf5"/><stop offset="1" stop-color="#f28aa5"/></linearGradient></defs><path stroke="url(#eg)"/></svg><i id="pt" aria-hidden="true"></i><i id="ring" aria-hidden="true"></i><div class="chs" id="chs"><h2>Твій робочий графік <span>це хаос?</span></h2><div class="box9" aria-hidden="true"><div class="in9" id="in9">
 <div class="bit" data-p="40,26,-9" data-m="20,0,-9"><div class="n1"><small>НЕ ЗАБУТИ</small>Соня ?</div></div>
 <div class="bit" data-p="556,8,7" data-m="248,30,7"><div class="n2"><b>Нотатки</b>Оля 14:00 ??<br>Катя пт чи сб?<br><s>Ірина 16:00</s></div></div>
 <div class="bit" data-p="292,128,-4" data-m="112,196,-4"><div class="n3">Коли є вільне віконце?</div></div>
@@ -430,7 +431,7 @@ const bits=[...document.querySelectorAll('.bit')];
 const geo=()=>{const pin=$('pin'),r=pin.getBoundingClientRect(),k=$('mark'),f=k.offsetParent,o=$('in9').getBoundingClientRect();if(!r.width)return;
  const R=innerWidth>860?140:44,px=edge9-r.left,ix=f.offsetLeft+k.offsetLeft+k.offsetWidth/2,iy=f.offsetTop+k.offsetTop+k.offsetHeight/2,z=o.width/$('in9').offsetWidth||1,L=$('last').querySelector('path');
  L.setAttribute('d',`M${px} 0V${iy-R}Q${px} ${iy} ${px-R} ${iy}H${ix}`);const all=L.getTotalLength();L.style.strokeDasharray=all+' '+all;$('eg').setAttribute('y2',Math.min(420,iy-R));
- geom={L,all,down:iy-R,vh:pin.offsetHeight+68,run:$('mess').offsetHeight-pin.offsetHeight,tx:(ix-(o.left-r.left))/z,ty:(iy-(o.top-r.top))/z,fresh:1,bits:bits.map(e=>[e.offsetWidth/2,e.offsetHeight/2])}};
+ geom={ix,iy,L,all,down:iy-R,vh:pin.offsetHeight+68,run:$('mess').offsetHeight-pin.offsetHeight,tx:(ix-(o.left-r.left))/z,ty:(iy-(o.top-r.top))/z,fresh:1,bits:bits.map(e=>[e.offsetWidth/2,e.offsetHeight/2])}};
 // the line turns only in the empty space between blocks: long straight runs, big round corners.
 // marks = [page y, length]: how much of the line is drawn when the reading point reaches that y
 const draw=()=>{
@@ -456,7 +457,7 @@ const draw=()=>{
  edge9=mx+o.left;inkAt=-1;stepAt=-2;geo();follow()};
 const reach=y=>{const m=marks;if(!m.length||y<=m[0][0])return 0;for(let i=1;i<m.length;i++)if(y<=m[i][0]){const a=m[i-1],b=m[i];return a[1]+(b[1]-a[1])*(y-a[0])/Math.max(1,b[0]-a[0])}return len};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let clock=0,wait=0;
+let clock=0,wait=0,play=0,go=0,shown='';
 const queue=()=>{if(!wait)wait=requestAnimationFrame(n=>{wait=0;follow(n)})};
 const follow=now=>{
  if(!len||!geom)return;const top=$('vhome').getBoundingClientRect().top,mt=$('mess').getBoundingClientRect().top,tip=geom.vh*.6;
@@ -466,19 +467,26 @@ const follow=now=>{
  const ink=Math.round(len-reach(tip-top));if(ink!==inkAt){inkAt=ink;$('ink').style.strokeDashoffset=ink}
  // finale: glide towards the scroll position instead of jumping with every scroll event
  const to=still?1:Math.max(-.5,Math.min(1,(68-mt)/geom.run)),dt=now&&clock?Math.min(50,now-clock):16;clock=now||0;
- if(glide===null||still||to<=-.5)glide=to;else{const gap=to-glide,top1=dt*.0016;glide+=Math.max(-top1,Math.min(top1,gap*(1-Math.exp(-dt/70))));if(Math.abs(to-glide)<.0006)glide=to;else queue()}
- if(glide===to)clock=0;
+ if(glide===null||still||to<=-.5)glide=to;else{const gap=to-glide,top1=dt*.0024;glide+=Math.max(-top1,Math.min(top1,gap*(1-Math.exp(-dt/70))));if(Math.abs(to-glide)<.0006)glide=to;else queue()}
+ // the line follows the finger; once it arrives, the transformation plays by itself, so it can't get stuck halfway
+ if(still)play=1;else{if(glide>.5)go=1;else if(glide<.4)go=0;if(play!==go){play=go?Math.min(1,play+dt/1200):Math.max(0,play-dt/600);queue()}}
+ if(glide===to&&play===go)clock=0;
  finale(tip-Math.max(mt,68))};
 addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);const size=new ResizeObserver(()=>draw());size.observe($('vhome'));const tidy=new ResizeObserver(()=>{geo();queue()});for(const i of ['pin','ft9','mark'])tidy.observe($(i));document.fonts?.ready.then(()=>{draw();seat()});
 const seg9=(t,a,b)=>{const x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x)};
-let shown='';const finale=raw=>{
- const t=glide,s1=seg9(t,-.3,.05),s2=seg9(t,.05,.33),down=Math.max(0,Math.min(geom.down,raw+(geom.down-raw)*s1)),at=down+(geom.all-geom.down)*s2,key=t.toFixed(4)+at.toFixed(1);if(key===shown&&!geom.fresh)return;shown=key;geom.fresh=0;
+const finale=raw=>{
+ const t=glide,p=play,s1=seg9(t,-.3,.05),s2=still?1:seg9(t,.05,.5),down=Math.max(0,Math.min(geom.down,raw+(geom.down-raw)*s1)),at=down+(geom.all-geom.down)*s2,key=t.toFixed(4)+at.toFixed(1)+p.toFixed(4);if(key===shown&&!geom.fresh)return;shown=key;geom.fresh=0;
+ const put=(e,o,m)=>{e.style.opacity=o;e.style.transform=m},out=(a,b)=>{const x=Math.max(0,Math.min(1,(p-a)/(b-a)));return 1-(1-x)**3};
  geom.L.style.strokeDashoffset=geom.all-at;geom.L.style.visibility=at>.5?'visible':'hidden';
- const eat=seg9(t,.32,.48),p=geom.L.getPointAtLength(at);$('pt').style.transform=`translate3d(${p.x}px,${p.y}px,0) scale(${.75+eat*1.5+.12*Math.sin(eat*Math.PI*5)})`;$('pt').style.opacity=seg9(t,-.3,-.05)*(1-seg9(t,.42,.52));
- const big=innerWidth>860;bits.forEach((e,i)=>{const [x,y,a]=(big?e.dataset.p:e.dataset.m).split(',').map(Number),d=[.02,0,.01,.04,.03][i],k=seg9(t,.3+d,.42+d),[w,h]=geom.bits[i];e.style.transform=`translate3d(${x+(geom.tx-w-x)*k}px,${y+(geom.ty-h-y)*k}px,0) rotate(${a*(1-k)+k*(i%2?24:-24)}deg) scale(${1-.86*k})`;e.style.opacity=1-seg9(k,.75,1)});
- const c=seg9(t,.24,.33),h=$('chs').querySelector('h2');h.style.opacity=1-c;h.style.transform=`translate3d(0,${-24*c}px,0)`;
- const n=seg9(t,.41,.52),f=seg9(t,.52,.66);$('mark').style.opacity=n;$('mark').style.transform=`scale(${.12+.88*n+.1*Math.sin(Math.PI*seg9(t,.46,.62))})`;
- $('ft9').style.opacity=f;$('ft9').style.transform=`translate3d(0,${(1-f)*24}px,0)`;$('ft9').style.visibility=f?'visible':'hidden'};
+ // light: swells a little with every note it swallows
+ const eat=seg9(p,.05,.5),q=geom.L.getPointAtLength(at);put($('pt'),seg9(t,-.3,-.05)*(1-seg9(p,.46,.62)),`translate3d(${q.x}px,${q.y}px,0) scale(${.75+eat*1.7+.1*Math.sin(eat*Math.PI*5)})`);
+ // notes: lean towards the light while it approaches, then fall into it one by one along a curve
+ const big=innerWidth>860,lean=.07*seg9(s2,.45,1);bits.forEach((e,i)=>{const [x,y,a]=(big?e.dataset.p:e.dataset.m).split(',').map(Number),d=[0,.05,.1,.17,.15][i],u=Math.max(0,Math.min(1,(p-d)/.34)),k=lean+(1-lean)*u**2.4,[w,h]=geom.bits[i],dx=geom.tx-w-x,dy=geom.ty-h-y,c=.22*Math.sin(Math.PI*u)*(i%2?1:-1);put(e,1-seg9(u,.8,1),`translate3d(${x+dx*k-dy*c}px,${y+dy*k+dx*c}px,0) rotate(${a+u*u*(i%2?50:-50)}deg) scale(${1-.9*k})`)});
+ const c=seg9(p,0,.2);put($('chs').querySelector('h2'),1-c,`translate3d(0,${-18*c}px,0)`);
+ // icon: springs out of the light, one soft ring, then the text line by line
+ const v=Math.max(0,(p-.44)/.56);put($('mark'),seg9(p,.44,.53),`scale(${p<1?1-.75*Math.exp(-7*v)*Math.cos(9*v):1})`);
+ const g=out(.5,.95);put($('ring'),go&&p>.5&&p<1?.55*(1-g):0,`translate3d(${geom.ix}px,${geom.iy}px,0) scale(${.8+.75*g})`);
+ [...$('ft9').children].forEach((e,i)=>{const f=out(.56+.08*i,.84+.08*i);put(e,f,`translate3d(0,${(1-f)*22}px,0)`)});$('ft9').style.visibility=p>.55?'visible':'hidden'};
 setMode(mode);
 for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>{if(mode===b.dataset.m)return;setMode(b.dataset.m);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const i of ['p1','p2'])$(i).animate([{opacity:.15,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})};
 
