@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" class="dark">
 <head>
 <meta charset="utf-8">
 <script>if (location.hostname === 'katasee.github.io') location.replace('https://getyoi.app' + location.pathname.replace(/^\/yoi-site/, '') + location.search + location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>YOi — робочий графік для майстрів</title>
-<meta name="description" content="Календар для всіх, хто працює за записом: вільні вікна, записи, база клієнтів і готовий графік для Instagram. Безкоштовно для iPhone.">
+<title>YOi — календар і онлайн-запис для майстрів</title>
+<meta name="description" content="Клієнти, записи й дохід в одному місці. Календар для майстрів: вільні вікна, онлайн-запис за посиланням, база клієнтів і готовий графік для Direct.">
 <meta name="theme-color" content="#0B080B">
 <link rel="canonical" href="https://getyoi.app/uk/">
 <link rel="alternate" hreflang="en" href="https://getyoi.app/en/">
@@ -13,8 +13,8 @@
 <link rel="alternate" hreflang="x-default" href="https://getyoi.app/en/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="YOi — твій робочий графік">
-<meta property="og:description" content="Клієнти, вільні вікна й дохід в одному місці. Безкоштовно для iPhone.">
+<meta property="og:title" content="YOi — клієнти, записи й дохід в одному місці">
+<meta property="og:description" content="Записуй клієнтів у кілька дотиків або дай їм своє посилання. Для iPhone.">
 <meta property="og:url" content="https://getyoi.app/uk/">
 <meta property="og:image" content="https://getyoi.app/img/og-uk.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,344 +22,514 @@
 <link rel="icon" href="../img/favicon.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fonts/ElmsSans-Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="../style.css?v=10">
-<link rel="stylesheet" href="../story/story.css?v=2">
-<script src="../reveal.js?v=9" defer></script>
-<script src="../story/screens-uk.js?v=1" defer></script>
-<script src="../story/story.js?v=2" defer></script>
+<style>
+@font-face{font-family:Elms;src:url(../fonts/ElmsSans-Regular.ttf);font-display:swap;font-weight:400}
+@font-face{font-family:Elms;src:url(../fonts/ElmsSans-Medium.ttf);font-display:swap;font-weight:500}
+@font-face{font-family:Elms;src:url(../fonts/ElmsSans-SemiBold.ttf);font-display:swap;font-weight:600}
+@font-face{font-family:Elms;src:url(../fonts/ElmsSans-Bold.ttf);font-display:swap;font-weight:700}
+:root{color-scheme:light;--bg:#fff;--card:#fff;--raised:#fff;--field:#f5f5f6;--ink:#0a0a0b;--muted:#6e6e73;--fill:#0a0a0b;--onfill:#fff;--wine:#7d2e3e;--soft:#f6e9ec;--line:#ececee;--stroke:#ada8b0;--band:#0a0a0b;--onband:#c4c4c9;--case:#0a0a0b;--sh:0 0 0 1px rgba(10,10,11,.05),0 2px 6px rgba(10,10,11,.04),0 10px 24px rgba(10,10,11,.06)}
+:root.dark{color-scheme:dark;--bg:#0b080b;--card:#1f1a1f;--raised:#2c252c;--field:#151115;--ink:#fff;--muted:#b3abb1;--fill:linear-gradient(160deg,#86495b,#6b3442 46%,#5f2d3a 72%,#733b4a);--onfill:#fff;--wine:#d7adb5;--soft:#2c252c;--line:#2c252c;--stroke:#4a4049;--band:#1f1a1f;--onband:#b3abb1;--case:#000;--sh:0 0 0 1px rgba(255,255,255,.05),inset 0 1px 0 rgba(255,255,255,.08)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Elms,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,66px)}h2{font-size:clamp(31px,4.2vw,48px)}h3{font-size:21px;line-height:1.25}
+a{color:inherit}img{display:block;max-width:100%}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--muted);outline-offset:3px}
+.w{width:min(1160px,100% - 40px);margin-inline:auto}
+[hidden]{display:none!important}
+.muted{color:var(--muted)}
+/* bar */
+.bar{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;text-decoration:none;margin-right:auto}
+.logo img{width:36px;border-radius:9px}
+.bar nav{display:flex;gap:26px;font-size:16px;font-weight:500}.bar nav a{text-decoration:none;color:var(--muted);padding:10px 0}.bar nav a:hover,.bar nav a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:var(--fill);color:var(--onfill);font-weight:600;text-decoration:none;font-size:16px}
+.sw{display:flex;padding:3px;border-radius:99px;background:var(--field);font-size:14px;font-weight:600}.sw button{min-height:36px;padding:0 13px;border-radius:99px;color:var(--muted)}.sw [aria-pressed=true]{background:var(--raised);color:var(--ink);box-shadow:var(--sh)}
+/* hero */
+.hero{overflow:hidden}
+.first{position:relative;min-height:min(820px,calc(100svh - 68px));display:grid;align-items:center;isolation:isolate;overflow:hidden}
+.wall{position:absolute;z-index:-1;right:-140px;top:-170px;display:grid;grid-template-columns:repeat(9,158px);gap:14px;transform:rotate(-9deg);-webkit-mask-image:linear-gradient(90deg,transparent 42%,#000 74%);mask-image:linear-gradient(90deg,transparent 42%,#000 74%)}
+.wall div{display:grid;gap:14px;align-content:start}.wall div:nth-child(even){margin-top:-44px}
+.wall span{height:76px;padding:12px 14px;border-radius:18px;font-size:14px;line-height:1.4;color:#8f848c;box-shadow:inset 0 0 0 1.5px #2f272e;transition:background .9s,color .9s,box-shadow .9s}.wall b{display:block;font-weight:600}
+.wall span:not(.f):not(.l){box-shadow:none;outline:1.5px dashed #332a32;outline-offset:-1.5px}.wall .f{background:#1c171c;box-shadow:none;color:#a89da5}.wall .l{background:color-mix(in srgb,var(--c) 30%,#1c171c);color:#fff;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 65%,transparent)}
+.first::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(transparent 62%,var(--bg) 98%),radial-gradient(620px 560px at 76% 52%,rgba(134,73,91,.6),transparent)}
+.first .in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:30px;align-items:center}
+.say{display:grid;gap:24px;justify-items:start;padding:44px 0}
+.pill{display:inline-flex;gap:9px;align-items:center;min-height:36px;padding:0 15px;border-radius:99px;background:rgba(44,37,44,.85);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:15px;font-weight:600}.pill i{width:8px;height:8px;border-radius:50%;background:#4cd964}
+.say h1{font-size:clamp(42px,5.7vw,76px);line-height:1;letter-spacing:-.035em}.say h1 span{display:block;padding-bottom:.08em;background:linear-gradient(95deg,#f28aa5,#f7b08a 55%,#d99bf0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.say p{max-width:29em;font-size:20px;line-height:1.5;color:#c9c1c7}
+.acts{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.acts img{height:54px}.acts .btn{min-height:54px;padding:0 24px;font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:#c9c1c7}.facts li{display:flex;gap:8px;align-items:center}.facts svg{width:16px;fill:none;stroke:#4cd964;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.live{position:relative;width:300px;height:640px;margin:0 auto;align-self:end}
+.live .ph{position:absolute;top:44px;transform:rotate(4deg);background:linear-gradient(160deg,#5a5058,#141014 38%,#2b252a);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 50px 110px rgba(0,0,0,.65)}
+.live .rw{position:relative;transition:box-shadow .4s}.live .rw.nw{animation:land .6s cubic-bezier(.2,.9,.25,1.15)}@keyframes land{from{transform:scale(.9);opacity:.2}}
+.chip9{position:absolute;z-index:2;display:flex;gap:11px;align-items:center;padding:11px 17px 11px 11px;border-radius:21px;background:#2a232a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 20px 46px rgba(0,0,0,.55);font-size:14px;line-height:1.35;color:var(--muted);white-space:nowrap;animation:bob 6s ease-in-out infinite}
+.chip9 b{display:block;color:#fff;font-size:16px;font-weight:600}.chip9 .ico{width:38px;height:38px;background:var(--c);color:#1c0f13}.chip9>span:last-child{animation:land .5s both}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.c1{left:-120px;top:22px}.c2{right:-104px;top:470px;animation-delay:-2s}.c3{left:-112px;top:548px;animation-delay:-4s}
+.hero .top{text-align:center;display:grid;justify-items:center;gap:20px}
+.hero h1{max-width:14em}.hero .top p{max-width:36em;font-size:19px;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;font-size:16px}.cta img{height:54px}
+.stage{background:none}
+.stage .w{display:grid;grid-template-columns:minmax(0,1fr) 300px 300px minmax(0,1fr);gap:44px;align-items:center;padding:56px 0 0}
+.note{align-self:center}.note h3{margin-bottom:8px}.note p{color:var(--muted);font-size:16px}
+.note.r{text-align:left}.note.l{text-align:right}
+.ph{width:300px;margin-inline:auto;border-radius:46px;padding:9px;background:var(--case);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 60px rgba(10,10,11,.2)}
+.sc{border-radius:38px;height:540px;overflow:hidden;padding:14px 14px 0;background:var(--bg);font-size:14px;line-height:1.35;position:relative}
+.stage .ph{border-radius:46px 46px 0 0;padding-bottom:0}.stage .sc{border-radius:38px 38px 0 0;height:500px}
+.st{display:flex;justify-content:space-between;font-weight:600;font-size:13px;padding:0 10px 12px}.st i{width:78px;height:22px;border-radius:12px;background:#000}
+.mu{color:var(--muted)}
+.who{display:flex;gap:12px;align-items:center;margin:4px 0 14px}.av{flex:none;width:54px;height:54px;border-radius:16px;background:var(--soft);color:var(--wine);display:grid;place-items:center;font-weight:700;font-size:22px}
+.who b{display:block;font-size:19px}
+.box{border-radius:18px;padding:13px;background:var(--card);box-shadow:var(--sh);margin-bottom:10px}
+.box>b{display:block;margin-bottom:9px;font-size:15px}
+.ln{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 11px;border-radius:12px;font-weight:600}.ln+.ln{margin-top:5px}
+.ln.on{background:var(--fill);color:var(--onfill)}
+.tm{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.tm button,.tm span{min-height:44px;border-radius:99px;display:grid;place-items:center;font-weight:600;background:var(--raised);box-shadow:var(--sh)}
+.tm [aria-pressed=true]{background:var(--fill);color:var(--onfill)}
+.go{display:grid;place-items:center;min-height:44px;border-radius:99px;background:var(--fill);color:var(--onfill);font-weight:600}
+.hd{display:flex;align-items:center;gap:7px;margin:2px 2px 12px}.hd b{font-size:24px;margin-right:auto;letter-spacing:-.02em}
+.ic{width:34px;height:34px;border-radius:50%;background:var(--raised);box-shadow:var(--sh);display:grid;place-items:center;position:relative}.ic svg,.ico svg{width:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dot::after{content:"";position:absolute;top:1px;right:1px;width:9px;height:9px;border-radius:50%;background:var(--wine)}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:13px;color:var(--muted);margin-bottom:12px}.wk span{padding:5px 0;border-radius:14px}.wk b{display:block;color:var(--ink);font-size:15px}.wk .on{background:var(--fill);color:var(--onfill)}.wk .on b{color:var(--onfill)}
+.rw{display:flex;gap:13px;align-items:center;min-height:56px;padding:8px 13px;border-radius:15px;background:var(--card);box-shadow:var(--sh);margin-bottom:8px}.rw time{font-weight:600;width:40px;flex:none}.rw b{display:block}.rw small{font-size:13px;color:var(--muted)}
+.rw.fr{background:none;box-shadow:inset 0 0 0 1.5px var(--stroke);color:var(--muted)}
+.rw.nw{box-shadow:inset 0 0 0 2px var(--wine)}.rw.nw time{color:var(--wine)}
+.ban{display:flex;gap:10px;align-items:center;background:var(--raised);box-shadow:var(--sh);border-radius:18px;padding:11px 12px;margin-bottom:12px}.ban>span:first-child{flex:none;width:34px;height:34px;border-radius:11px;background:var(--soft);display:grid;place-items:center}.ban b{display:block}.ban svg{width:17px;fill:none;stroke:var(--wine);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ask{text-align:center;padding-top:48px}.ask h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:14px}.ask p{max-width:34em;margin-inline:auto;font-size:19px;text-wrap:balance}.ask .q{margin-block:26px 16px;font-size:21px;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px;margin-inline:auto}
+.opts button{background:var(--card);box-shadow:var(--sh);border-radius:22px;padding:20px 22px}.opts b{display:block;font-size:19px;line-height:1.25;margin-bottom:5px}.opts span{color:var(--muted);font-size:16px;line-height:1.4;display:block}
+.opts [aria-pressed=true]{background:var(--fill);color:var(--onfill)}.opts [aria-pressed=true] span{color:inherit;opacity:.72}
+.sw.big{justify-self:start;font-size:16px}.sw.big button{min-height:44px;padding:4px 18px}
+.msg{max-width:84%;width:fit-content;padding:10px 13px;border-radius:18px 18px 18px 5px;background:var(--field);margin-bottom:9px}.msg.me{margin-left:auto;border-radius:18px 18px 5px 18px;background:var(--fill);color:var(--onfill)}
+button.rw{width:100%}@media(min-width:861px){.also{padding-right:calc(50% + 30px)!important}}.also{margin:26px auto 0;padding-top:4px}.also a{font-weight:600;color:var(--wine)}
+.dark :is(.btn,.go,.ln.on,.msg.me,.tg i,.wk .on,.dy .on,.hr .on,.opts [aria-pressed=true],.tm [aria-pressed=true]){box-shadow:inset 0 1.5px 1px rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.09),inset 0 0 22px rgba(255,255,255,.06),0 10px 26px rgba(0,0,0,.35)}
+/* client web page, in our dark theme */
+.lt .who{margin-bottom:12px}.fre{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:99px;box-shadow:var(--sh);font-size:12px;font-weight:500;color:var(--muted)}
+.hs{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:16px}.hs i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--wine);font-style:normal;font-weight:600;font-size:12px}.hs em{margin-left:auto;font-style:normal;font-weight:600;font-size:13px;color:var(--wine)}
+.vt{font-weight:600;font-size:13px;margin-bottom:8px}.sm{display:flex;justify-content:space-between;align-items:center;padding-bottom:7px}.sm .tt{font-size:19px}
+/* who for */
+.for{padding:44px 0;overflow:hidden;display:grid;gap:10px}
+.mq{display:flex;width:max-content;animation:mq 70s linear infinite}.mq.back{animation-direction:reverse;animation-duration:80s}.for:hover .mq{animation-play-state:paused}
+.mq ul{display:flex;flex:none}.mq li{flex:none;display:flex;align-items:center;font-size:clamp(34px,5vw,64px);font-weight:700;letter-spacing:-.02em;line-height:1.25;white-space:nowrap}
+.mq li::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--fill);margin:0 clamp(18px,2.4vw,34px)}.mq.back li{color:#8d828a}
+@keyframes mq{to{transform:translateX(-50%)}}
+#vhome{position:relative}#vhome>*{position:relative;z-index:1}#vhome>#line{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible}
+#line path,#last path{fill:none;stroke-width:4;stroke-linecap:round}
+/* app screens */
+.sc b,.pane b{font-weight:600}.sc .rw,.pane .rw{border-radius:20px;background:linear-gradient(#292329,#1f1a1f);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.rw time{width:44px}.sc .rw{gap:9px}.sc .rw b,.sc .rw small{white-space:nowrap}.sc .rw small{font-size:12.5px}.rw .til{display:block;font-weight:400;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sc .rw.fr,.pane .rw.fr{background:none;box-shadow:none;border:1.5px dashed #453c44;color:var(--muted);min-height:48px}.rw.fr b{font-weight:400}.rw.fr em{margin-left:auto;font-style:normal;font-weight:600;color:var(--wine)}
+.sc .rw.pl,.pane .rw.pl{background:none;box-shadow:none;min-height:44px;padding-block:4px}.rw.pl svg{flex:none;width:17px;fill:none;stroke:#4db5ea;stroke-width:2;margin-right:-4px}
+.sc .rw.nw{box-shadow:inset 0 0 0 2px var(--wine)}
+.mn{display:flex;align-items:center;gap:7px;margin:2px 0 12px}.mn b{font-size:19px;margin-right:auto;white-space:nowrap}.mn b::after,.car::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 4px 8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:99px;background:#2d252c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);text-align:center;font-weight:600;font-size:13px;color:var(--muted);margin-bottom:12px}.seg span{padding:7px 0;border-radius:99px}.seg .on{background:linear-gradient(#514850,#433b42);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.wk .on{border-radius:13px}
+.qa{display:grid;place-items:center;min-height:42px;border-radius:99px;background:#2b272c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-weight:600}
+.tb{position:absolute;z-index:3;left:34px;right:34px;bottom:14px;display:grid;grid-template-columns:repeat(3,1fr);padding:3px;border-radius:99px;background:rgba(46,42,47,.94);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 12px 30px rgba(0,0,0,.5);font-size:10px;font-weight:600;text-align:center}.tb span{display:grid;gap:2px;justify-items:center;padding:6px 0 5px;border-radius:99px}.tb .on{background:#151115}.tb svg{width:19px;height:19px;fill:currentColor}
+.bk9{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:16px;font-weight:600}.bk9 .ic{margin-right:0}.bk9 .ic:last-child:not(:first-child){margin-left:auto}
+.crd{border-radius:22px;padding:14px 15px;background:linear-gradient(#292329,#1f1a1f);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);margin-bottom:9px}.crd .sum{display:block;font-size:29px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.br{height:11px;border-radius:99px;background:#352d34;margin:9px 0 8px;overflow:hidden}.br i{display:block;height:100%;width:59%;border-radius:99px;background:linear-gradient(90deg,#86495b,#f2c4ce);animation:fillup .9s .5s both cubic-bezier(.2,.8,.2,1)}@keyframes fillup{from{width:0}}
+.lk{display:flex;align-items:center;gap:11px}.lk svg{width:19px;fill:none;stroke:#4cd964;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lk+.lk{margin-top:11px;padding-top:11px;border-top:1px solid #3a3139;justify-content:space-between;font-size:12.5px;gap:6px}.cp{padding:7px 12px;border-radius:99px;background:#352d34;color:var(--wine);font-weight:600}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tl .crd{margin:0;padding:11px 14px}.tl svg{display:block;width:20px;height:20px;margin-bottom:10px;fill:none;stroke:var(--wine);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tl .g svg{stroke:#4cd964}.tl small,.crd small{display:block;font-size:12px;color:var(--muted)}.tl .n{display:block;font-size:23px;line-height:1.2}
+.pop9{border-radius:28px;padding:14px;background:#211b21;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);margin:-4px -4px 0}.cal{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;row-gap:3px;font-size:13px;margin-bottom:9px}.cal span,.cal i{width:29px;height:29px;display:grid;place-items:center;font-style:normal;border-radius:50%}.cal i{height:20px;font-size:11px;color:var(--muted)}.cal .off{color:#5b5159}.cal .on{background:#6b3442;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.pop9 .hr{margin-bottom:8px;gap:6px}.pop9 .hr span{height:33px;background:#3a333a}.pop9 .hr .on{background:#6b3442}.ft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;color:var(--muted)}.ft .go{padding:0 18px;color:#fff}
+.lay.on .cal .on{animation:lit .4s .7s both}.lay.on .cal .on:nth-child(n+26){animation-delay:.95s}
+.mt{display:grid;grid-template-columns:50px repeat(3,1fr);gap:0;font-size:12px;border-radius:20px;overflow:hidden;background:#0d0a0d;box-shadow:inset 0 0 0 1px var(--line)}.mt>*{padding:5px 3px;border-bottom:1px solid #2c252c;min-height:54px}.mt>:nth-last-child(-n+4){border:0}.mt .d{padding:8px 0 0 9px;border-right:1px solid #2c252c;color:var(--muted);font-size:11px}.mt .d b{display:block;color:#fff;font-size:13px}
+.mt u{display:block;text-decoration:none;height:44px;padding:5px 7px;border-radius:10px;background:#2c252c;line-height:1.35;white-space:nowrap;overflow:hidden}.mt u b{display:block}.mt .e{background:none;border:1.5px dashed #453c44;color:var(--muted);padding:4px 6px}.mt .o{background:none;box-shadow:inset 0 0 0 1.5px #453c44}
+/* app screens, drawn */
+.live .sc{height:auto;aspect-ratio:590/1280;padding:0}.lv9{position:absolute;inset:0;padding:14px;background:var(--bg);transform:translateX(102%);transition:transform .7s cubic-bezier(.3,.8,.25,1),filter .7s}.lv9.on{transform:none}.lv9.past{transform:translateX(-30%);filter:brightness(.35)}
+.pane .ph{width:300px;zoom:.86}.pane .sc{height:632px}.pane .sc .rw{background:linear-gradient(#292329,#1f1a1f)}.pane .sc .rw:is(.fr,.pl){background:none}.pane .sc .bars{height:auto}
+.nv{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 12px;font-size:16px}.nv .fl svg,.fl svg{transform:scaleX(-1)}.nv .ic{width:30px;height:30px}
+.ic.wn{background:var(--fill);font-size:20px;font-weight:500}.sv{min-height:62px!important}.sv i{width:36px;height:36px;border-radius:50%;background:#3a333a;display:grid;place-items:center;font-style:normal;font-size:18px}.sv b:last-child{margin-left:auto}
+.cp9{font-size:12.5px;color:var(--muted);margin:2px 2px 7px}.dim{opacity:.35}.pop9.sh{position:absolute;left:14px;right:14px;bottom:auto;top:196px;margin:0;padding:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 -20px 60px rgba(0,0,0,.6)}.h9{display:block;font-size:20px;line-height:1.3}.sh .mu{font-size:13px;margin-bottom:14px}.sh .cl{margin:14px 4px 2px;font-size:15px}
+.ac{display:flex;align-items:center;gap:13px;min-height:58px;padding:8px 10px;margin-bottom:8px;border-radius:17px;background:linear-gradient(#292329,#1f1a1f);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);font-size:15px}.ac span{width:40px;height:40px;border-radius:12px;background:#2f282f;display:grid;place-items:center}.ac svg{width:20px;fill:none;stroke:var(--wine);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ac.rd{color:#ff7a70}.ac.rd svg{stroke:#ff7a70}.ac.rd span{background:none}
+.tt9{margin-top:12px;padding-top:12px;border-top:1px solid #3a3139}.nt{font-size:13px;margin:0 4px 26px}.nw9{align-items:flex-start;padding:14px}.nw9 img{width:38px;border-radius:10px}
+.em1{display:flex;gap:10px;align-items:stretch;margin-bottom:12px}.em1>i{width:58px;border-radius:16px;background:#2f282f;display:grid;place-items:center;font-style:normal;font-size:26px}.em1 .fld{flex:1;margin:0}.emj{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:14px}.emj i{height:40px;border-radius:13px;background:#3a333a;display:grid;place-items:center;font-style:normal;font-size:19px}.emj .on{background:#6b3442}
+.ce{text-align:center;padding:18px 15px}.ce .sum{font-size:36px}.ce .ex{margin-top:10px;padding-top:11px;border-top:1px solid #3a3139}.ce .ex b{color:var(--wine)}
+.mt u{font-size:11px;padding:6px 4px 0 5px}.mt>*{padding-inline:2px}.lk+.lk{font-size:11.5px}.mt .d b{font-size:12px}.sc .cal{row-gap:2px}
+@media(max-width:860px){li .pn .sc.real{height:612px}li .pn .sc.real .tb{position:absolute;left:34px;right:34px;bottom:14px;margin:0}}
+/* finale: chaos collapses into the icon, driven by scroll */
+.end.mess{height:205vh;padding:0}.end.mess::before{content:none}.pin{position:sticky;top:68px;height:calc(100vh - 68px);height:calc(100svh - 68px);overflow:hidden;display:grid}
+.chs,.fin{grid-area:1/1;align-self:center}.chs{display:grid;justify-items:center;gap:26px}.chs h2{font-size:clamp(30px,4.6vw,60px)}.chs h2 span{display:block;color:var(--wine)}
+.fin{pointer-events:none}.fin a{pointer-events:auto}.ft9{display:grid;justify-items:center;gap:20px}.fin .mark{position:relative}.fin{position:relative}.fin::before{content:"";position:absolute;z-index:-1;left:50%;top:52px;width:min(860px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(134,73,91,.55),rgba(107,52,66,.18) 50%,transparent)}
+.box9,.in9{width:800px;height:410px}.box9{position:relative}.in9{position:absolute;left:0;top:0;transform-origin:0 0}
+.bit{position:absolute;left:0;top:0;text-align:left;will-change:transform}.bit>div{animation:bob 5s ease-in-out infinite;box-shadow:0 20px 44px rgba(0,0,0,.45)}.bit:nth-of-type(odd)>div{animation-delay:-2.4s}
+.n1{padding:16px 40px 20px 20px;border-radius:8px;background:#d7adb5;color:#150d11;font-size:28px;font-weight:700;line-height:1.3}.n1 small{display:block;font-size:14px;letter-spacing:.06em}
+.n2{padding:18px 40px 20px 22px;border-radius:24px;background:#2c262c;font-size:20px;line-height:1.5;white-space:nowrap}.n2 b{display:block;font-size:16px;color:var(--wine)}.n2 s{color:#8f848c}
+.n3{padding:15px 22px;border-radius:26px 26px 26px 6px;background:linear-gradient(160deg,#6b4450,#4a2530 60%,#3a2a30);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 20px 44px rgba(0,0,0,.45)!important;font-size:20px;white-space:nowrap}
+.n4{width:180px;height:240px;padding:16px 12px;border-radius:28px;border:3px solid #3a333a;background:#1c171c;display:flex;flex-direction:column;align-items:flex-start;gap:9px;font-size:15px}.n4 i{width:90px;height:9px;border-radius:9px;background:#3a333a}.n4 span{padding:7px 12px;border-radius:15px 15px 15px 5px;background:#3a333a}.n4 span+span{align-self:flex-end;background:#6b3442;border-radius:15px 15px 5px 15px}.n4 small{margin:auto auto 0;color:#9b9098;font-size:13px}
+.n5{padding:16px 26px;border-radius:99px;background:#2c262c;font-size:21px;font-weight:600;white-space:nowrap}.n5::before{content:"";display:inline-block;width:11px;height:11px;margin-right:12px;border-radius:50%;background:#ff5a5a}
+@media(max-width:860px){.in9{width:480px;height:505px;transform:scale(.72)}.box9{width:346px;height:364px}}
+@media(max-width:860px) and (max-height:740px){.box9{width:288px;height:303px}.in9{transform:scale(.6)}}
+@media(prefers-reduced-motion:reduce){.end.mess{height:auto}.pin{position:static;height:auto;padding:90px 0}.chs{display:none}.bit>div{animation:none}}
+#last{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+@media(min-width:861px){#vhome .pain{padding-top:176px}#vhome .sick{padding-top:176px}#vhome .steps{padding-top:190px}}
+@media(max-width:860px){#vhome .feat h2,#vhome .hon{max-width:none}#vhome .pain{padding-top:84px}#vhome .sick{padding-top:84px}#vhome .feat{padding-top:104px}#vhome .steps{padding-top:140px}#vhome .also{padding-left:36px}}
+/* mode switch, same control as Week/Month in the app */
+.way{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(520px,100%);margin:0 auto 16px;padding:6px;border-radius:99px;background:#2d252c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.way::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:calc(50% - 6px);border-radius:99px;background:var(--fill);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.09),0 8px 20px rgba(0,0,0,.35);transition:transform .38s cubic-bezier(.3,.9,.25,1)}.way:has([data-m=online][aria-pressed=true])::before{transform:translateX(100%)}
+.way button{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:99px;font-size:18px;font-weight:600;color:var(--muted);white-space:nowrap;transition:color .3s}.way [aria-pressed=true]{color:#fff}.way button:hover{color:#fff}.way svg{flex:none;width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stage .w{padding-top:36px}
+@media(max-width:1080px){.stage #nl{order:3}.stage .ph:has(#p1){order:1}.stage .ph:has(#p2){order:2}.stage #nr{order:4}}
+@media(max-width:680px){.way button{font-size:16px;gap:8px}.stage .w{padding-top:26px!important}.stage #nl{order:2}.stage .ph:has(#p2){order:3}}
+/* selling blocks */
+.pain{padding:92px 0 20px}.pain ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.pain li{display:flex;flex-direction:column;padding:26px;border-radius:30px;box-shadow:inset 0 0 0 1px var(--line);background:radial-gradient(110% 80% at 85% 0,color-mix(in srgb,var(--c) 26%,#120f12),#120f12 75%)}
+.pain .msg{max-width:none;margin-bottom:26px;padding:14px 18px;font-size:18px;line-height:1.4;font-weight:500;background:#2c252c}.pain .msg.me{background:var(--fill)}.pain h3{font-size:23px;margin-top:auto}.pain p{margin-top:8px;color:var(--muted);min-height:4.7em}
+.stage{padding-bottom:0}.vs{padding:64px 0 0}.vs h2{max-width:calc(50% - 40px)}.cmp{position:relative;z-index:1;margin-top:40px;padding:12px;border-radius:30px;background:#120f12;box-shadow:inset 0 0 0 1px var(--line)}
+.cmp table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;line-height:1.4}.cmp th,.cmp td{text-align:left;padding:17px 18px;vertical-align:top;border-top:1px solid var(--line);font-weight:400;color:var(--muted)}.cmp thead :is(th,td){border:0;font-weight:600;font-size:19px;color:var(--ink)}.cmp tbody th{font-weight:600;color:var(--ink)}
+.cmp tr>:last-child{background:#6b3442;color:#fff!important;font-weight:600;border-color:#86495b}.cmp thead tr>:last-child{border-radius:20px 20px 0 0;background:linear-gradient(#86495b,#6b3442);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.34);font-size:23px}.cmp tbody tr:last-child>:last-child{border-radius:0 0 20px 20px}
+.hon{max-width:min(40em,50% - 40px);margin-top:26px}.hon b{color:var(--ink);font-weight:600}
+@media(max-width:860px){.pain{padding-top:64px}.vs h2{max-width:none}.pain ul{grid-template-columns:minmax(0,1fr)}.pain p{min-height:0}.cmp thead{display:none}.cmp tr{display:block;padding:18px 6px}.cmp tr+tr{border-top:1px solid var(--line)}.cmp tbody th,.cmp td{display:block;border:0;padding:0 10px}.cmp tbody th{font-size:19px;margin-bottom:8px}.cmp td{display:grid;grid-template-columns:6em 1fr;gap:12px;padding:7px 10px}.cmp td::before{content:attr(data-l);font-weight:400}.cmp tr>:last-child,.cmp tbody tr:last-child>:last-child{border-radius:14px;margin-top:4px;padding:10px;background:linear-gradient(160deg,#86495b,#6b3442 60%)}}
+.sick{padding:72px 0 0}.sick .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:stretch}.sick .lft{align-self:center}.sick .lft>p{margin:18px 0 26px;font-size:18px}
+.day3{display:grid;gap:9px}.day3 button{display:flex;align-items:center;gap:16px;width:100%;min-height:68px;padding:10px 18px;border-radius:20px;background:linear-gradient(#292329,#1f1a1f);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}.day3 time{width:48px;font-weight:600}.day3 b{display:block;font-weight:600;font-size:18px;line-height:1.3}.day3 small{font-size:15px;color:var(--muted)}.day3 em{margin-left:auto;font-style:normal;font-weight:600;color:var(--c)}.day3 [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--c)}
+.sick .show{min-height:440px}.sick .to{display:flex;align-items:center;gap:13px;margin-bottom:22px}.sick .to .av{border-radius:50%;background:var(--c);color:#1c0f13}.sick .to b{display:block;font-size:20px;font-weight:600;line-height:1.3}.sick .pane{width:min(400px,100%)}.sick .pane .msg{max-width:100%;padding:16px 20px;font-size:18px;line-height:1.5;margin-bottom:14px}.sick .pane .go{min-height:52px;font-size:17px;background:#2c252c}
+@media(max-width:860px){.sick{padding-top:56px}.sick .w{grid-template-columns:minmax(0,1fr)}.sick .show{min-height:380px}}
+/* steps */
+.steps{padding:150px 0 60px}
+.steps .head{display:grid;gap:22px;max-width:calc(50% - 40px);margin-bottom:0}
+.tour{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(1160px,100% - 40px);margin-inline:auto}
+.hold{position:sticky;top:max(84px,calc(50vh - 280px));align-self:start;height:558px;display:grid;place-items:center;margin-block:40px}
+@property --c{syntax:'<color>';inherits:true;initial-value:#f28aa5}
+.hold{transition:--c .8s}.hold::before{content:"";position:absolute;width:680px;height:680px;left:50%;top:50%;margin:-340px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 38%,transparent),color-mix(in srgb,var(--c) 10%,transparent) 55%,transparent)}
+.hold .ph{position:relative;background:linear-gradient(160deg,#4a4349,#141014 38%,#2b252a);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 40px 90px rgba(0,0,0,.55)}.hold .sc{padding:0;height:min(612px,calc(100svh - 190px));min-height:540px}
+.hold .bar9{position:absolute;inset:0 0 auto;z-index:20;padding:14px 14px 0}
+.lay{position:absolute;inset:0;padding:50px 14px 14px;background:var(--bg);transform:translateX(102%);transition:transform .6s cubic-bezier(.3,.8,.25,1),filter .6s}
+.lay.on{transform:none;box-shadow:-20px 0 40px rgba(0,0,0,.5)}.lay.past{transform:translateX(-30%);filter:brightness(.35)}
+.steps ol{padding-left:56px}
+.steps li{position:relative;min-height:min(600px,78vh);display:grid;align-content:center}
+.stop{position:absolute;left:-67px;top:0;width:22px;height:22px;border-radius:50%;border:4px solid var(--bg);background:#4a4049;transition:background .4s,box-shadow .4s}
+.tx{position:relative}.tx>:not(.stop){opacity:.62;transition:opacity .45s}.tx small{display:block;font-size:19px;line-height:22px;font-weight:600;color:var(--wine);margin-bottom:12px}.steps li .tx small{color:var(--c)}
+.tx h3{font-size:clamp(32px,3.9vw,50px);line-height:1.05;margin-bottom:16px}.tx p{color:var(--muted);font-size:18px;max-width:27em}.tx p+p{margin-top:8px}.tx b{color:var(--ink);font-weight:600}
+li.on .tx>*{opacity:1!important}li.past .stop,li.on .stop{background:var(--c);box-shadow:0 0 24px 2px var(--c)}
+.steps .cta{justify-content:flex-start;margin-top:22px}
+li .pn{display:none}
+.hit{position:relative}.lay.on .hit::after,li.on .hit::after{content:"";position:absolute;inset:-5px;border-radius:inherit;border:2px solid var(--c);animation:hit 1.8s ease-out infinite}
+@keyframes hit{0%{opacity:0;transform:scale(.96)}30%{opacity:.95}100%{opacity:0;transform:scale(1.05)}}
+.lay.on>*{animation:up .5s .15s both}.lay.on>:nth-child(2){animation-delay:.23s}.lay.on>:nth-child(3){animation-delay:.31s}.lay.on>:nth-child(4){animation-delay:.39s}.lay.on>:nth-child(n+5){animation-delay:.47s}
+.lay.on :is(.dy,.hr) .on{animation:lit .4s .7s both}.lay.on .dy .on:nth-child(n+4){animation-delay:.95s}.lay.on .hr .on{animation-delay:1.25s}.lay.on .hr .on:nth-child(n+4){animation-delay:1.55s}
+@keyframes lit{from{opacity:.25;transform:scale(.8)}60%{transform:scale(1.08)}}
+.lay.on .tg i::after{animation:sw .4s .8s both}.lay.on .tg+.tg i::after{animation-delay:1.15s}@keyframes sw{from{right:21px}}
+.ty{display:inline-block;vertical-align:bottom;overflow:hidden;white-space:nowrap}.lay.on .ty,.pane .ty{animation:ty 1s 1.4s steps(11) both}@keyframes ty{from{max-width:0}to{max-width:200px}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.fld{border-radius:13px;background:var(--raised);box-shadow:var(--sh);padding:10px 12px;margin-bottom:8px}.fld small{display:block;color:var(--muted);font-size:13px}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600}.tg i{flex:none;width:46px;height:28px;border-radius:99px;background:var(--fill);position:relative}.tg i::after{content:"";position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--onfill)}
+.dy{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}.hr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.dy span,.hr span{height:36px;display:grid;place-items:center;border-radius:99px;background:var(--raised);box-shadow:var(--sh);font-weight:600;font-size:13px}.dy .on,.hr .on{background:var(--fill);color:var(--onfill)}
+/* features */
+.feat{padding:92px 0}.feat h2{max-width:calc(50% - 40px)}.sub9{margin:14px 0 36px;font-size:19px}
+.pick{display:grid;grid-template-columns:400px minmax(0,1fr);gap:16px}
+.tabs{position:relative;display:grid;align-content:start;gap:2px;padding:10px;border-radius:30px;background:#120f12;box-shadow:inset 0 0 0 1px var(--line)}
+.tabs>button{position:relative;z-index:1;display:flex;gap:14px;align-items:center;min-height:74px;padding:11px 14px;border-radius:20px}
+.tabs>button b{display:block;font-size:18px;font-weight:600;line-height:1.25}.tabs>button span span{display:block;font-size:15px;line-height:1.35;color:var(--muted)}
+.ico{flex:none;width:40px;height:40px;border-radius:13px;background:var(--raised);color:#fff;display:grid;place-items:center;transition:background .35s}.ico svg{width:20px}
+.tabs [aria-selected=true] .ico{background:var(--c);color:#1c0f13}
+.hl{position:absolute;left:10px;right:10px;top:10px;height:74px;border-radius:20px;background:rgba(255,255,255,.08);transition:top .45s cubic-bezier(.2,.9,.25,1),height .45s}
+.show{position:relative;min-height:500px;border-radius:30px;overflow:hidden;display:grid;place-items:center;padding:28px 18px;box-shadow:inset 0 0 0 1px var(--line);background:radial-gradient(90% 90% at 78% 8%,color-mix(in srgb,var(--c) 34%,#120f12),#120f12 72%);transition:--c .6s}
+.pane{width:min(370px,100%);font-size:15px;line-height:1.4}.pane>*{animation:drop .5s both cubic-bezier(.2,.8,.2,1)}.pane>:nth-child(2){animation-delay:.09s}.pane>:nth-child(3){animation-delay:.18s}.pane>:nth-child(4){animation-delay:.27s}.pane>:nth-child(n+5){animation-delay:.36s}
+@keyframes drop{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.pane .box{padding:18px;border-radius:22px;background:#241e24}.pane .rw{background:#241e24}.pane h4{margin:0 0 12px;font-size:21px;line-height:1.2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .box{margin:0}.two b,.big{display:block;font-size:26px;font-weight:700;line-height:1.2}
+.bars{display:flex;align-items:flex-end;gap:9px;height:110px;margin-top:16px}.bars i{flex:1;border-radius:8px;background:rgba(255,255,255,.14);animation:grow .7s .25s both cubic-bezier(.2,.8,.2,1);transform-origin:bottom}.bars i:last-child{background:var(--c)}@keyframes grow{from{transform:scaleY(0)}}
+.pane .new{animation:drop .6s .8s both;box-shadow:inset 0 0 0 2px var(--c)}.up{color:#4cd964;font-weight:600}
+/* data + guide teaser */
+.duo{padding:92px 0;display:grid;grid-template-columns:1fr 1fr;gap:72px}.duo h2{margin-bottom:18px;font-size:clamp(28px,3.2vw,38px)}.duo li{padding:14px 0;border-top:1px solid var(--line)}.duo li a{text-decoration:none;display:flex;justify-content:space-between;font-weight:500}.duo li a:hover{color:var(--wine)}.duo .btn{margin-top:22px}
+.end{color:#fff;padding:190px 0 100px;text-align:center}.end .w{display:grid;justify-items:center;gap:20px}.end::before{content:"";position:absolute;z-index:-1;left:50%;top:242px;width:min(860px,100%);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(134,73,91,.55),rgba(107,52,66,.18) 50%,transparent);pointer-events:none}.end .mark{width:104px;height:104px;border-radius:26px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 20px 80px rgba(224,113,143,.45)}.end p{color:var(--onband)}
+footer{padding:30px 0;color:var(--muted);font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:10px 26px}footer span{margin-right:auto}
+.bar .en{font-size:15px;font-weight:600;color:var(--muted);text-decoration:none;padding:10px 0}.bar .en:hover{color:var(--ink)}footer p{flex:1 0 100%;font-size:13px;line-height:1.5}@media(max-width:860px){.bar .en{display:none}}
+/* guide */
+.gh{background:var(--field);padding:60px 0}.gh p{margin-top:14px;color:var(--muted);max-width:36em;font-size:19px}
+.gd{display:grid;grid-template-columns:230px minmax(0,1fr);gap:72px;padding:56px 0 96px}
+.toc{position:sticky;top:96px;align-self:start;display:grid}.toc a{padding:10px 0;text-decoration:none;color:var(--muted);font-weight:500}.toc a:hover{color:var(--ink)}
+.gd section+section{margin-top:56px}.gd h2{font-size:30px;margin-bottom:16px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:10px;height:10px;margin:6px 6px 0;border:solid var(--wine);border-width:0 2px 2px 0;transform:rotate(45deg)}details[open] summary::after{transform:rotate(225deg);margin-top:11px}
+details ol{counter-reset:s;padding-bottom:22px;display:grid;gap:10px;max-width:38em}details li{counter-increment:s;display:flex;gap:14px;color:var(--muted)}details li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--wine);font-weight:700;font-size:14px;display:grid;place-items:center}
+details li b{color:var(--ink);font-weight:600}.tip{margin:0 0 22px;padding:13px 16px;border-radius:14px;background:var(--field);max-width:38em;font-size:16px}
+@media(max-width:1080px) and (min-width:681px){.first .in{grid-template-columns:minmax(0,1fr) 300px}.wall{-webkit-mask-image:linear-gradient(90deg,transparent 62%,#000 84%);mask-image:linear-gradient(90deg,transparent 62%,#000 84%)}.c1{left:-60px}.c2{right:-14px}.c3{left:-60px}}
+@media(max-width:1080px){.stage .w{grid-template-columns:300px 300px;justify-content:center}.note{order:-1}.note.l,.note.r{text-align:center}}
+@media(max-width:860px){.bar nav a:not(.keep){display:none}
+.tour{grid-template-columns:minmax(0,1fr)}.hold{display:none}.steps{padding-top:110px}.steps .head{max-width:none;padding-left:36px;margin-bottom:10px}.steps ol{padding-left:36px}.stop{left:-38px}.steps li{min-height:0;padding:26px 0 40px}.tx>*{opacity:1!important}li .pn{display:block;margin-top:26px}li .pn .sc{height:auto;padding-bottom:16px}li .pn .tb{position:relative;left:auto;right:auto;bottom:auto;margin:14px 18px 0}.steps .ph{width:min(300px,100%);margin-inline:0}
+.pick{grid-template-columns:minmax(0,1fr)}.tabs .show{min-height:0;margin:6px 0 10px;border-radius:22px}.duo{grid-template-columns:minmax(0,1fr);gap:56px}.gd{grid-template-columns:minmax(0,1fr);gap:28px}.toc{position:static;display:flex;flex-wrap:wrap;gap:0 20px}}
+@media(max-width:680px){.opts{grid-template-columns:minmax(0,1fr)}.ask{padding-top:36px}.first .in{grid-template-columns:minmax(0,1fr);gap:0}.say{padding:44px 0 0;gap:20px}.say p{font-size:18px}.live{height:520px;margin-top:10px}.live .ph{width:270px;left:15px}.live .mn b{font-size:17px}.live .mn b::after{margin-left:5px}.live .mn{gap:5px}.wall{right:-420px;top:470px;-webkit-mask-image:linear-gradient(transparent 6%,#000 24%);mask-image:linear-gradient(transparent 6%,#000 24%)}.first::after{background:linear-gradient(transparent 80%,var(--bg) 99%),radial-gradient(420px 460px at 50% 72%,rgba(134,73,91,.55),transparent)}.c1{left:-22px;top:12px}.c2{right:-22px;top:428px}.c3{display:none}.stage .w{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:40px}.note{order:0}.stage .ph{border-radius:46px;padding-bottom:9px}.stage .sc{border-radius:38px;height:auto;padding-bottom:16px}.stage{padding-bottom:44px}.bar .w{gap:14px}.bar .btn{padding:0 14px;font-size:15px}.steps,.feat{padding-block:64px}.end{padding-top:130px}}
+@media(prefers-reduced-motion:reduce){.br i{animation:none!important}.chip9,.chip9 *,.live *{animation:none!important}.lay,.lay *,.pane *,.hit::after{animation:none!important;transition:none!important}.mq{animation:none;width:auto}.mq ul{flex:1;flex-wrap:wrap}.mq ul+ul{display:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+<div class="bar"><div class="w">
+<a class="logo" href="#home"><img src="../img/icon.png" alt="">YOi</a>
+<nav><a href="#features">Можливості</a><a href="#start">Як почати</a><a href="#vs">Порівняння</a><a class="keep" id="navg" href="#guide">Довідник</a></nav><a class="en" href="../en/" hreflang="en" lang="en">ENG</a>
+<a class="btn" href="https://apps.apple.com/app/id6830248587">Завантажити</a>
+</div></div>
 
-<div class="topbar">
-  <div class="wrap top">
-      <a class="wordmark" href="./"><img src="../img/icon.png" alt="">YOi</a>
-      <nav class="menu" aria-label="Меню">
-        <a href="#how">Як це працює</a>
-        <a href="#features">Можливості</a>
-        <a href="#privacy">Дані</a>
-      </nav>
-      <div class="top-right"><nav class="lang" aria-label="Мова">
-        <a href="../en/" hreflang="en" lang="en">ENG</a>
-        <span aria-current="page">УКР</span>
-      </nav>
-        <a class="top-cta" href="https://apps.apple.com/app/id6830248587">Завантажити</a>
-      </div>
-  </div>
+<div id="vhome">
+<svg id="line" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" x2="0"></linearGradient><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="0" x2="0"></linearGradient></defs><path id="rail" stroke="url(#rg)"/><path id="ink" stroke="url(#lg)"/><g id="node"><circle r="24" fill="#f28aa5" opacity=".16"/><circle r="15" fill="#f28aa5" opacity=".2"/><circle r="11" fill="#0b080b"/><circle r="7" fill="#f28aa5"/></g></svg>
+<header class="hero" id="home">
+<div class="first"><div class="wall" id="wall" aria-hidden="true"></div><div class="w in">
+<div class="say">
+<span class="pill"><i></i>Календар і онлайн-запис для майстрів</span>
+<h1>Клієнти, записи й дохід <span>в одному місці</span></h1>
+<p>Записуй клієнтів у кілька дотиків або дай їм своє посилання. YOi збереже кожного, допоможе швидко написати й порахує заробіток.</p>
+<div class="acts"><a href="https://apps.apple.com/app/id6830248587"><img src="../img/badge-uk.svg" alt="Завантажити в App Store"></a><a class="btn" href="#features">Що вміє YOi</a></div>
+<ul class="facts"><li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Без комісії</li><li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Без реклами</li><li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Клієнту не потрібен застосунок</li></ul>
 </div>
-
-<header class="hero">
-  <div class="wrap">
-
-    <div class="hero-grid">
-      <div>
-        <span class="eyebrow">Календар для майстрів</span>
-        <h1>Твій графік —<br><span class="rose">без хаосу</span></h1>
-        <p class="lead">Клієнти пишуть тобі в Instagram, а ти записуєш їх у YOi за кілька натискань. Вільні вікна, записи й дохід — в одному місці, а не в нотатках і переписках.</p>
-        <div class="cta">
-          <a class="badge" href="https://apps.apple.com/app/id6830248587"><img src="../img/badge-uk.svg" width="121" height="41" alt="Завантажте в App Store"></a>
-          <small>Безкоштовно · для iPhone</small>
-        </div>
-      </div>
-
-      <div class="phone-stage" aria-hidden="true">
-        <div class="phone">
-          <div class="screen">
-            <div class="island"></div>
-            <div class="status"><span>9:41</span><i></i></div>
-            <div class="app-head">
-              <b>Розклад</b>
-              <span>
-                <span class="round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z"/></svg></span><span class="round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-              </span>
-            </div>
-            <div class="month">Листопад <em>2026</em> ⌄</div>
-            <div class="week">
-              <div>П<b>2</b></div><div>В<b>3</b></div><div class="today">С<b>4</b></div><div class="sel">Ч<b>5</b></div><div>П<b>6</b></div><div>С<b>7</b></div><div>Н<b>8</b></div>
-            </div>
-            <div class="rows">
-              <div class="row"><time>9:00</time><span><b>Альона</b><small>Манікюр гель-лак · 160 zł</small></span></div>
-              <div class="row"><time>11:00</time><span><b>Катя</b><small>Стрижка й укладка · 130 zł</small></span></div>
-              <div class="row lifted"><time>14:00</time><span><b>Анастасія</b><small>Френч · 150 zł</small></span></div>
-              <div class="row free"><time>17:00</time><span>Вільно</span></div>
-              <div class="row"><time>19:00</time><span><b>🥊 Бокс</b><small>до 20:00</small></span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="live" aria-hidden="true"><div class="ph"><div class="sc" id="lv"></div></div><div class="chip9 c1" id="c1" style="--c:#f28aa5"></div><div class="chip9 c2" id="c2" style="--c:#f7b08a"></div><div class="chip9 c3" id="c3" style="--c:#d99bf0"></div></div>
+</div></div>
 </header>
 
-<main>
-  <section class="pain">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Знайомо?</h2>
-        <p>Коли записи живуть у телефоні де завгодно, робочий день починається з пошуку.</p>
-      </div>
-      <div class="grid grid-3">
-        <div class="card">
-          <span class="quote">А хто в мене завтра о 14:00?</span>
-          <h3>Записи всюди</h3>
-          <p>Частина в нотатках, частина в скриншотах, решта — десь у Direct. Щоб знайти одну, гортаєш усі.</p>
-        </div>
-        <div class="card">
-          <span class="quote">Коли є вільне віконце?</span>
-          <h3>Одне питання — сто разів</h3>
-          <p>Щодня вручну переписуєш свої вільні години кожному, хто питає.</p>
-        </div>
-        <div class="card">
-          <span class="quote">Що ми робили минулого разу?</span>
-          <h3>Клієнти губляться</h3>
-          <p>Телефон в одному місці, Instagram в іншому, а історію записів не пам'ятає ніхто.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="for" id="who" aria-label="Кому підходить YOi"></section>
 
-  <section class="story" aria-label="Як YOi наводить порядок">
-    <div class="story-stage">
-      <div class="story-grid">
-        <div class="story-copy">
-        <div class="story-step">
-          <h2><span class="ln"><span>Твій робочий графік</span></span><span class="ln"><span class="rose">це хаос?</span></span></h2>
-          <p>Нотатки, скріни, Direct і власна пам'ять.</p>
-        </div>
-        <div class="story-step">
-          <h2><span class="ln"><span>Перетвори хаос</span></span><span class="ln"><span class="rose">в порядок</span></span></h2>
-          <p>Записи, вікна й клієнти в одному місці.</p>
-        </div>
-        <div class="story-step">
-          <h2><span class="ln"><span>Весь день</span></span><span class="ln"><span class="rose">на одному екрані</span></span></h2>
-          <p>Записи, вільні години й особисті справи поруч.</p>
-        </div>
-        <div class="story-step">
-          <h2><span class="ln"><span>Графік на місяць</span></span><span class="ln"><span class="rose">за хвилину</span></span></h2>
-          <p>Обираєш дні та години, і вікна на весь місяць готові.</p>
-        </div>
-        <div class="story-step">
-          <h2><span class="ln"><span>Скопіюй</span></span><span class="ln"><span class="rose">і в Direct</span></span></h2>
-          <p>Вільні вікна збираються в готовий текст для клієнтів.</p>
-        </div>
-        <div class="story-step">
-          <h2><span class="ln"><span>Запис</span></span><span class="ln"><span class="rose">у два тапи</span></span></h2>
-          <p>Знайди клієнта за ніком і постав у вільне вікно.</p>
-        </div>
-        <div class="story-step">
-          <h2><span class="ln"><span>Всі клієнти</span></span><span class="ln"><span class="rose">під рукою</span></span></h2>
-          <p>Хто коли приходив і що робили, без пошуку в переписках.</p>
-        </div>
-        <div class="story-step">
-          <h2><span class="ln"><span>Твій місяць</span></span><span class="ln"><span class="rose">в цифрах</span></span></h2>
-          <p>Дохід, візити й вільні вікна рахуються самі.</p>
-        </div>
-        </div>
-        <div class="story-visual" aria-hidden="true"></div>
-        <div class="story-dots" aria-hidden="true"></div>
-      </div>
-    </div>
-  </section>
+<section class="pain" id="why"><div class="w"><h2>Знайомо?</h2><ul>
+<li style="--c:#f28aa5"><span class="msg">Привіт! А є щось вільне на п'ятницю?</span><h3>Вечір іде на переписки</h3><p>Гортаєш записи, шукаєш вікно й відповідаєш кожному окремо.</p></li>
+<li style="--c:#f7b08a"><span class="msg">Ой, а хіба ми не на 15:00 домовлялися?</span><h3>Запис загубився в Direct</h3><p>Хтось прийшов не тоді, а хтось не прийшов зовсім.</p></li>
+<li style="--c:#d99bf0"><span class="msg me">Скільки ж вийшло за цей місяць?</span><h3>Дохід рахуєш приблизно</h3><p>Щоб дізнатися точно, треба сідати з калькулятором.</p></li>
+</ul></div></section>
 
-  <section class="how" id="how">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Як це працює</h2>
-        <p>YOi сам проведе тебе цими кроками, щойно ти вперше відкриєш застосунок.</p>
-      </div>
-      <div class="tl">
-        <span class="tl-line" aria-hidden="true"><span class="tl-fill"></span></span>
-        <ol class="tl-list">
-      <li class="tl-step">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <div class="tl-meta"><span class="tl-num">Крок 1</span><span class="tl-tag">Старт</span></div>
-          <h3>Увійди й обери валюту</h3>
-          <p>Продовжи з Apple, Google або email — кабінет відкриється одразу. Перша картка запропонує налаштувати все разом і попросить обрати валюту: zł, ₴, $ чи €.</p>
-        </div>
-        <div class="tl-visual" aria-hidden="true">
-        <div class="tl-panel">
-          <b class="tl-ptitle">Вітаємо в YOi!</b>
-          <p class="tl-pmuted">Допомогти вам налаштувати застосунок?</p>
-          <div class="demo-label">Крок 1: оберіть валюту</div>
-          <div class="tl-cur"><span class="chip on">PLN</span><span class="chip">UAH</span><span class="chip">USD</span><span class="chip">EUR</span></div>
-          <div class="buttons"><span class="btn">Пропустити</span><span class="btn primary">Так, допоможіть</span></div>
-        </div>
-        </div>
-      </li>
-      <li class="tl-step">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <div class="tl-meta"><span class="tl-num">Крок 2</span><span class="tl-tag">Послуги</span></div>
-          <h3>Додай свої послуги</h3>
-          <p>У вкладці «Статистика» відкрий «Мої послуги» й натисни «+». Впиши, що ти робиш, і ціну — під час запису вона підставиться сама.</p>
-        </div>
-        <div class="tl-visual" aria-hidden="true">
-        <div class="tl-panel">
-          <b class="tl-ptitle">Мої послуги</b>
-          <div class="tl-li"><span>Манікюр гель-лак</span><b>160 zł</b></div><div class="tl-li"><span>Френч</span><b>150 zł</b></div><div class="tl-li"><span>Стрижка й укладка</span><b>130 zł</b></div>
-          <div class="tl-add">+ Додати послугу</div>
-        </div>
-        </div>
-      </li>
-      <li class="tl-step">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <div class="tl-meta"><span class="tl-num">Крок 3</span><span class="tl-tag">Клієнти</span></div>
-          <h3>Додай клієнтів</h3>
-          <p>У вкладці «Клієнти» натисни «+»: нік в Instagram, ім’я й телефон. Історія записів збирається поруч, а написати чи подзвонити можна одним дотиком.</p>
-        </div>
-        <div class="tl-visual" aria-hidden="true">
-        <div class="tl-panel">
-          <b class="tl-ptitle">Новий клієнт</b>
-          <div class="tl-field"><small>Нік в Instagram</small><span>@nastia</span></div>
-          <div class="tl-field"><small>Ім’я</small><span>Анастасія</span></div>
-          <div class="tl-field"><small>Телефон</small><span>+48 ___ ___ ___</span></div>
-          <div class="btn primary tl-full">Додати</div>
-        </div>
-        <div class="tl-bubble"><i class="tl-av">A</i><span><b>Анастасія</b><em>Instagram</em><br>Привіт! Можна записатись на френч?</span></div>
-        </div>
-      </li>
-      <li class="tl-step">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <div class="tl-meta"><span class="tl-num">Крок 4</span><span class="tl-tag">Вікна</span></div>
-          <h3>Відкрий вільні вікна</h3>
-          <p>У «Розкладі» натисни «+» й обери дні та години, коли приймаєш, — вільні вікна з’являться на весь місяць.</p>
-        </div>
-        <div class="tl-visual" aria-hidden="true">
-        <div class="tl-panel">
-          <div class="chips days"><span class="chip on">Пн</span><span class="chip on">Вт</span><span class="chip">Ср</span><span class="chip on">Чт</span><span class="chip on">Пт</span><span class="chip">Сб</span><span class="chip">Нд</span></div>
-          <div class="demo-label">Години</div>
-          <div class="chips"><span class="chip on">9:00</span><span class="chip on">11:00</span><span class="chip">12:00</span><span class="chip on">14:00</span><span class="chip">15:00</span><span class="chip on">17:00</span><span class="chip">18:00</span><span class="chip">19:00</span></div>
-          <div class="btn primary tl-full">Додати вікна</div>
-        </div>
-        </div>
-      </li>
-      <li class="tl-step">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <div class="tl-meta"><span class="tl-num">Крок 5</span><span class="tl-tag">Графік</span></div>
-          <h3>Надішли графік</h3>
-          <p>Натисни «Надіслати графік» — YOi збере вільні вікна в готовий текст. Скопіюй у Direct чи сторіс або надішли клієнту напряму.</p>
-        </div>
-        <div class="tl-visual" aria-hidden="true">
-        <div class="tl-panel">
-          <div class="demo-label">Надіслати графік · Листопад</div>
-          <div class="message">3.11-9:00/11:00/14:00/17:00<br>5.11-17:00<br>10.11-9:00/11:00/14:00</div>
-          <div class="buttons"><span class="btn">Скопіювати</span><span class="btn primary">Надіслати</span></div>
-        </div>
-        <div class="tl-bubble"><i class="tl-av">A</i><span><b>Анастасія</b><em>Instagram</em><br>Хочу на 14:00 у вівторок!</span></div>
-        </div>
-      </li>
-      <li class="tl-step">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <div class="tl-meta"><span class="tl-num">Крок 6</span><span class="tl-tag">Запис</span></div>
-          <h3>Запиши клієнта</h3>
-          <p>Торкнись вільного віконця, обери клієнта й послугу — і запис готовий.</p>
-        </div>
-        <div class="tl-visual" aria-hidden="true">
-        <div class="tl-panel">
-          <div class="row free"><time>14:00</time><span>Вільно</span></div>
-          <span class="arrow">↓</span>
-          <div class="row"><time>14:00</time><span><b>Анастасія</b><small>Френч · 150 zł</small></span></div>
-          <div class="tl-toast">✓ Запис додано</div>
-        </div>
-        </div>
-      </li>
-      <li class="tl-step tl-done">
-        <div class="tl-text">
-          <i class="tl-dot" aria-hidden="true"></i>
-          <h3>Все готово!</h3>
-          <p>Послуги, клієнти й вікна на місці. Можна приймати записи.</p>
-        </div>
-      </li>
-        </ol>
-      </div>
-    </div>
-  </section>
+<section class="sick" id="sick"><div class="w"><div class="lft"><h2>Плани змінились? Відпиши всім за хвилину</h2><p class="muted">Хвороба, затор чи просто треба звільнити день. Відкриваєш розклад, скасовуєш запис і пишеш клієнту там, де ви завжди спілкуєтесь. Не треба шукати, хто це й де контакт.</p>
+<div class="day3" role="group" aria-label="Клієнти на сьогодні" id="day3"></div></div>
+<div class="show" id="sm" aria-live="polite"></div></div></section>
 
-  <section class="features" id="features">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Усе для роботи <span class="rose">за записом</span></h2>
-        <p>Для майстрів манікюру, барберів, масажистів, тренерів, репетиторів — для всіх, до кого записуються.</p>
-      </div>
-      <div class="grid grid-2">
-        <div class="card feature">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
-          <h3>Розклад по днях</h3>
-          <p>Записи, вільні вікна й особисті справи — на одному екрані, а поруч події з календаря iPhone чи Google. Тиждень гортається свайпом.</p>
-        </div>
-        <div class="card feature">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.7"/></svg></div>
-          <h3>База клієнтів</h3>
-          <p>Телефон, Instagram та історія записів кожного клієнта. Написати чи подзвонити — одним дотиком.</p>
-        </div>
-        <div class="card feature">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="8" cy="8" r="1.5"/></svg></div>
-          <h3>Послуги з цінами</h3>
-          <p>Твій прайс у застосунку, у твоєму порядку. Ціна запису підставляється сама.</p>
-        </div>
-        <div class="card feature">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
-          <h3>Особисті плани</h3>
-          <p>Спортзал, лікар, вихідний — у тому ж календарі. YOi попередить, якщо вікно на них накладається.</p>
-        </div>
-        <div class="card feature">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></div>
-          <h3>Перенесення й скасування</h3>
-          <p>Клієнт попросив інший день — переносиш запис у вільне вікно за пару секунд.</p>
-        </div>
-        <div class="card feature">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div>
-          <h3>Статистика місяця</h3>
-          <p>Дохід і кількість записів — і порівняння з минулим місяцем.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="feat" id="features"><div class="w"><h2>Більше, ніж календар</h2><p class="muted sub9">Уся твоя робота в одному місці.</p><div class="pick" id="pick"><div class="tabs" id="tabs" role="tablist" aria-label="Можливості" aria-orientation="vertical"><div class="hl" id="hl"></div></div><div class="show" id="show" role="tabpanel"></div></div></div></section>
 
-  <section id="privacy">
-    <div class="wrap">
-      <div class="privacy-box">
-        <h2>Твої дані — <span class="rose">тільки твої</span></h2>
-        <ul class="checks">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Кожен акаунт окремий: твоїх клієнтів і записи бачиш лише ти.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg><span>Без реклами й без стеження.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg><span>Акаунт з усіма даними видаляється прямо в застосунку.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span>Підключи календар iPhone чи Google Календар, щоб бачити свої події в Розкладі. YOi їх лише читає, на твоєму iPhone: події ніде не зберігаються, нікому не передаються й не змінюються, а відключити календар можна будь-коли.</span></li>
-        </ul>
-        <a class="link" href="../privacy/#uk">Політика конфіденційності →</a>
-      </div>
-    </div>
-  </section>
+<section class="stage"><div class="ask"><div style="width:min(1160px,100% - 40px);margin-inline:auto"><h2>Зазвичай є два типи майстрів</h2><p class="muted">Одні люблять самі спілкуватися з клієнтами й усе записувати. Інші ведуть усе онлайн, і клієнти записуються самі. YOi підходить обом.</p><p class="q" id="wq">Перемкни й подивись, як це виглядає</p><div class="way" role="group" aria-labelledby="wq"><button type="button" data-m="self"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16ZM13.500 6.500l4 4"/></svg>Записую я</button><button type="button" data-m="online"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l1-1"/></svg>Клієнти самі</button></div><p class="muted" id="wd" aria-live="polite"></p></div></div>
+<div class="w"><div class="note l" id="nl"></div><div class="ph"><div class="sc" id="p1"></div></div><div class="ph"><div class="sc" id="p2"></div></div><div class="note r" id="nr"></div></div></section>
 
-  <section class="final" id="download">
-    <div class="wrap">
-      <img class="app-icon" src="../img/icon.png" alt="">
-      <h2>Спробуй YOi</h2>
-      <p>Безкоштовно. Для iPhone з iOS 18.1 або новішою.</p>
-      <div class="cta">
-        <a class="badge" href="https://apps.apple.com/app/id6830248587"><img src="../img/badge-uk.svg" width="121" height="41" alt="Завантажте в App Store"></a>
-      </div>
-    </div>
-  </section>
-</main>
+<section class="steps" id="start">
+<div class="w"><div class="head"><h2 id="sh"></h2></div></div>
+<div class="tour" id="tour"><div class="hold" id="hold" aria-hidden="true"></div><ol id="ol"></ol></div>
+<p class="w also muted" id="also"></p>
+</section>
 
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <span>© 2026 YOi</span>
-      <nav>
-        <a href="../support/#uk">Підтримка</a>
-        <a href="../privacy/#uk">Політика конфіденційності</a>
-        <a href="mailto:yoi.app.support@gmail.com">yoi.app.support@gmail.com</a>
-      </nav>
-    </div>
-    <p class="legal">Apple, логотип Apple, iPhone і App Store є товарними знаками Apple Inc., зареєстрованими в США та інших країнах.</p>
-  </div>
-</footer>
+<section class="vs" id="vs"><div class="w"><h2>Календар знає час. YOi знає клієнта</h2><div class="cmp" id="cmp"><table><thead><tr><td></td><th scope="col">Блокнот і Direct</th><th scope="col">Google Календар</th><th scope="col">Сервіс із каталогом</th><th scope="col">YOi</th></tr></thead><tbody><tr><th scope="row">Клієнт записується сам</th><td data-l="Блокнот">Ні</td><td data-l="Google">Так</td><td data-l="Каталог">Так</td><td data-l="YOi">Так, за твоїм посиланням</td></tr><tr><th scope="row">Як написати клієнту</th><td data-l="Блокнот">Шукаєш у чатах</td><td data-l="Google">На email із запису</td><td data-l="Каталог">Через сервіс</td><td data-l="YOi">Instagram, Telegram або телефон</td></tr><tr><th scope="row">Історія клієнта</th><td data-l="Блокнот">Гортаєш записи</td><td data-l="Google">Гортаєш події</td><td data-l="Каталог">Є</td><td data-l="YOi">Є, у картці клієнта</td></tr><tr><th scope="row">Дохід за місяць</th><td data-l="Блокнот">Рахуєш вручну</td><td data-l="Google">Рахуєш вручну</td><td data-l="Каталог">Рахується сам</td><td data-l="YOi">Рахується сам</td></tr><tr><th scope="row">Вільні вікна для Direct</th><td data-l="Блокнот">Пишеш вручну</td><td data-l="Google">Посилання на сторінку</td><td data-l="Каталог">Зазвичай посилання</td><td data-l="YOi">Готовий текст або посилання</td></tr><tr><th scope="row">Комісія за клієнта</th><td data-l="Блокнот">Немає</td><td data-l="Google">Немає</td><td data-l="Каталог">Буває за нових із каталогу</td><td data-l="YOi">Немає</td></tr><tr><th scope="row">Нові клієнти з каталогу</th><td data-l="Блокнот">Ні</td><td data-l="Google">Ні</td><td data-l="Каталог">Так</td><td data-l="YOi">Ні, лише твої клієнти</td></tr></tbody></table></div><p class="muted hon"><b>Чесно:</b> YOi не шукає нових клієнтів. Він наводить лад у роботі з тими, хто вже приходить до тебе або знаходить тебе в Instagram.</p></div></section>
 
+<section class="end mess" id="mess"><div class="pin" id="pin">
+<svg id="last" aria-hidden="true"><path stroke="#f28aa5"/><g id="pt"><circle r="54" fill="url(#pg)"/><circle r="7" fill="#ffe9ee"/></g><defs><radialGradient id="pg"><stop offset="0" stop-color="#ffc2d0" stop-opacity=".85"/><stop offset=".3" stop-color="#f28aa5" stop-opacity=".4"/><stop offset="1" stop-color="#f28aa5" stop-opacity="0"/></radialGradient></defs></svg><div class="chs" id="chs"><h2>Твій робочий графік <span>це хаос?</span></h2><div class="box9" aria-hidden="true"><div class="in9" id="in9">
+<div class="bit" data-p="40,26,-9" data-m="20,0,-9"><div class="n1"><small>НЕ ЗАБУТИ</small>Соня ?</div></div>
+<div class="bit" data-p="556,8,7" data-m="248,30,7"><div class="n2"><b>Нотатки</b>Оля 14:00 ??<br>Катя пт чи сб?<br><s>Ірина 16:00</s></div></div>
+<div class="bit" data-p="292,128,-4" data-m="112,196,-4"><div class="n3">Коли є вільне віконце?</div></div>
+<div class="bit" data-p="96,158,-8" data-m="8,262,-8"><div class="n4"><i></i><span>а в чт є час?</span><span>ок, давай в чт</span><small>Знімок екрана</small></div></div>
+<div class="bit" data-p="500,286,7" data-m="222,400,7"><div class="n5">Direct · 3 нових</div></div>
+</div></div></div>
+<div class="w fin"><img class="mark" id="mark" src="../img/icon.png" alt="YOi"><div class="ft9" id="ft9"><h2>Наведи лад у своєму розкладі</h2><p>Для iPhone з iOS 18.1 або новішою.</p><a href="https://apps.apple.com/app/id6830248587"><img src="../img/badge-uk.svg" alt="Завантажити в App Store" style="height:54px"></a></div></div>
+</div></section>
+</div>
+
+<div id="vguide" hidden>
+<header class="gh" id="guide"><div class="w"><h1>Довідник</h1><p>Короткі відповіді, як що зробити в YOi. Обери тему й відкрий потрібне питання.</p></div></header>
+<div class="w gd"><nav class="toc" id="toc" aria-label="Теми"></nav><div id="gl"></div></div>
+</div>
+
+<footer><div class="w"><span>© 2026 YOi. Імена й ціни на екранах вигадані.</span><a href="../en/" hreflang="en" lang="en">English</a><a href="../support/#uk">Підтримка</a><a href="../privacy/#uk">Політика конфіденційності</a><a href="mailto:yoi.app.support@gmail.com">yoi.app.support@gmail.com</a><p>Події з календаря iPhone чи Google YOi лише читає, щоб показати їх у твоєму Розкладі. Apple, логотип Apple, iPhone і App Store є товарними знаками Apple Inc., зареєстрованими в США та інших країнах.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const ph=(c,h)=>`<div class="ph"><div class="sc ${c}"><div class="st"><span>9:41</span><i></i><span>5G</span></div>${h}</div></div>`;
+const evt='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M3 9h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/></svg>';
+const row=(t,b,s,c='')=>`<div class="rw ${c}"><time>${t}</time><span><b>${b}</b>${s?`<small>${s}</small>`:''}</span></div>`;
+const free=t=>`<div class="rw fr"><time>${t}</time><b>Вільне віконце</b><em>Записати</em></div>`;
+const plan=(t,e,b,s='')=>`<div class="rw pl"><time>${t}<span class="til">до ${e}</span></time>${s?evt:''}<span><b>${b}</b>${s?`<small>${s}</small>`:''}</span></div>`;
+const T=['11:00','14:00','17:00'],page=n=>ph('real',SCR[n]());
+const st='<div class="st"><span>9:41</span><i></i><span>5G</span></div>';
+const bell='<svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20h4"/></svg>',tick='<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>';
+const plane='<svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4Z"/></svg>',addw='<svg viewBox="0 0 24 24"><path d="M20 11V7a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h6M3 9h17M8 2v4M15 2v4M18 14v7M14.5 17.5h7"/></svg>',back='<svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>';
+const seg=(a,b,n=0)=>`<div class="seg"><span class="${n?'':'on'}">${a}</span><span class="${n?'on':''}">${b}</span></div>`;
+const top9=(dot,hit='')=>`<div class="mn"><b>Січень 2027</b><span class="ic${dot?' dot':''}">${bell}</span><span class="ic ${hit}">${plane}</span><span class="ic">${addw}</span></div>`;
+const week=seg('Тиждень','Місяць')+'<div class="wk"><span>П<b>11</b></span><span>В<b>12</b></span><span>С<b>13</b></span><span class="on">Ч<b>14</b></span><span>П<b>15</b></span><span>С<b>16</b></span><span>Н<b>17</b></span></div>';
+const bar=n=>'<div class="tb">'+[['Розклад','<path fill-rule="evenodd" d="M6 3h12a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm-2 6v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm3 2h2v2H7Zm4 0h2v2h-2Zm4 0h2v2h-2Zm-8 4h2v2H7Zm4 0h2v2h-2Z"/>'],['Клієнти','<circle cx="8.5" cy="8" r="4"/><circle cx="17" cy="8.500" r="3.200"/><path d="M1 20c0-4 3-6.500 7.500-6.500S16 16 16 20Zm16.500 0h5.500c0-3.500-2-6-6-6-.8 0-1.400.1-2 .3 1.600 1.300 2.500 3.200 2.500 5.700Z"/>'],['Кабінет','<rect x="3" y="3" width="8" height="8" rx="2.200"/><rect x="13" y="3" width="8" height="8" rx="2.200"/><rect x="3" y="13" width="8" height="8" rx="2.200"/><rect x="13" y="13" width="8" height="8" rx="2.200"/>']].map((x,i)=>`<span class="${i===n?'on':''}"><svg viewBox="0 0 24 24">${x[1]}</svg>${x[0]}</span>`).join('')+'</div>';
+const sub=(t,x='')=>`<div class="bk9"><span class="ic">${back}</span>${t}${x}</div>`;
+const income='<div class="crd"><small style="font-size:13px">Дохід за січень</small><span class="sum">$1 240</span><div class="br"><i></i></div><small>Очікується ще $860</small></div>';
+const ln9='<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l1-1"/></svg>';
+const tile=(c,d,t,x)=>`<div class="crd ${c}"><svg viewBox="0 0 24 24">${d}</svg><b>${t}</b><small>${x}</small></div>`;
+const cabinet=hit=>`<div class="hd"><b>Кабінет</b><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.500 18.500c1-2.500 3-3.500 5.500-3.500s4.500 1 5.500 3.500"/></svg></span></div>${income}<div class="crd"><div class="lk">${ln9}<span><b>Онлайн-запис</b><small>Увімкнено</small></span></div><div class="lk"><span style="white-space:nowrap">getyoi.app/book/anna</span><span class="cp ${hit}">Скопіювати</span></div></div><div class="tl">`+tile('','<path d="M3 12V4h8l10 10-8 8ZM8 8h.01"/>','Мої послуги','4 послуги')+tile('','<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>','Мої справи','Обід, навчання')+tile('g','<rect x="3" y="4" width="18" height="17" rx="4"/><path d="M3 9h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/>','Календарі','iPhone, Google')+tile('g','<path d="M3 19h18M7 19a5 5 0 0 1 10 0M12 3v6M9 6l3-3 3 3M4 12l1.500 1M20 12l-1.500 1"/>','Графік дня','Щодня, 8:00')+'</div>'+bar(2);
+const nav9=t=>`<div class="nv"><span class="ic">${back}</span><b>${t}</b><span class="ic fl">${back}</span></div>`;
+const act=(d,t,c='')=>`<div class="ac ${c}"><span><svg viewBox="0 0 24 24">${d}</svg></span><b>${t}</b></div>`;
+const u=(t,n,c='')=>`<div><u class="${c}"><b>${t}</b>${n}</u></div>`,day9=(d,w)=>`<div class="d"><b>${d}</b>${w}</div>`;
+const SCR={
+ day:()=>top9(1)+week+row('9:00','Альона','Френч · $45')+plan('11:00','12:00','🥊 Бокс')+row('14:00','Анастасія','Манікюр гель-лак · $40')+free('16:00')+plan('17:30','18:30','Лікар','Календар iPhone')+row('19:00','Марта','Педикюр · $50')+bar(0),
+ month:()=>top9(1)+seg('Тиждень','Місяць',1)+'<div class="mt">'+[[day9('14.01','Чт'),u('9:00','Альона'),u('11:00','🥊 Бокс','o'),u('14:00','Анастасія')],[day9('15.01','Пт'),u('9:00','Вільно','e'),u('11:00','Марта'),u('17:30','Лікар','o')],[day9('16.01','Сб'),u('10:00','Курс','o'),'<div></div>','<div></div>'],[day9('18.01','Пн'),u('9:00','Оля'),u('14:00','Вільно','e'),u('17:00','Вільно','e')],[day9('19.01','Вт'),u('9:00','Вільно','e'),u('12:00','Ірина'),u('14:00','Катя')],[day9('20.01','Ср'),u('10:00','Соня'),u('13:00','Вільно','e'),u('16:00','Юля')]].flat().join('')+'</div>'+bar(0),
+ windows:()=>'<div class="pop9">'+seg('Вікна','Мої справи')+nav9('Січень 2027')+'<div class="cal">'+'ПВСЧПСН'.split('').map(x=>`<i>${x}</i>`).join('')+'<span></span>'.repeat(4)+Array.from({length:31},(_,i)=>`<span class="${[15,18,19,21,22,25].includes(i+1)?'on':i<13?'off':''}">${i+1}</span>`).join('')+'</div><p class="cp9">Години</p><div class="hr">'+['8:00','9:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'].map(h=>`<span class="${/^(9|14|17):/.test(h)?'on':''}">${h}</span>`).join('')+'</div><div class="ft"><span>Скасувати</span><div class="go hit">Додати 18 вікон</div></div></div>',
+ cabinet:()=>cabinet('hit'),
+ services:()=>sub('Мої послуги','<span class="ic hit wn">+</span>')+[['💅','Манікюр гель-лак','$40'],['🤍','Френч','$45'],['🌿','Педикюр','$50'],['✨','Дизайн нігтів','$15']].map(x=>`<div class="rw sv"><i>${x[0]}</i><b>${x[1]}</b><b>${x[2]}</b></div>`).join('')+bar(2),
+ online:()=>sub('Онлайн-запис')+'<div class="box tg hit">Приймати записи онлайн<i></i></div><div class="box tg">Сповіщати про нові записи<i></i></div><div class="fld"><small>Посилання</small>getyoi.app/book/<b class="ty">anna</b></div><div class="fld"><small>Ім\'я на сторінці</small>Анна</div><div class="fld"><small>Спеціальність</small>Майстер манікюру</div><div class="fld"><small>Про себе</small>Працюю з 2019 року</div>'+bar(2),
+ booking:()=>'<div class="dim">'+top9(0)+week+'</div><div class="pop9 sh"><b class="h9">Анастасія</b><p class="mu">Чт, 14 січня · 14:00 · Манікюр гель-лак</p>'+act('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h.01M7 14h.01M11 10h6M11 14h6"/>','Змінити послугу')+act('<path d="M20 8H4l4-4M4 16h16l-4 4"/>','Перенести')+act('<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>','Скасувати запис','rd')+'<p class="mu cl">Закрити</p></div>',
+ daily:()=>sub('Графік дня')+'<div class="crd"><div class="tg">Графік дня<i></i></div><div class="tg tt9">Час<span>8:00</span></div></div><p class="mu nt">Щодня в цей час YOi розповість, хто прийде й що заплановано.</p><div class="ban nw9"><img src="../img/icon.png" alt=""><span><b>Сьогодні 3 записи</b><span class="mu">9:00 Альона<br>14:00 Анастасія<br>19:00 Марта</span></span></div>'+bar(2),
+ plan:()=>'<div class="dim">'+sub('Мої справи','<span class="ic">+</span>')+'</div><div class="pop9 sh"><b class="h9">Нова справа</b><p class="mu">Обери емодзі й назву, а час вкажеш у календарі.</p><div class="em1"><i>🧘‍♀️</i><div class="fld"><small>Назва</small>Йога</div></div><div class="emj">'+['🥊','🏋️','🧘‍♀️','🏃‍♀️','🏊‍♀️','🚴‍♀️','🦷','💊','💇‍♀️','💆‍♀️','🎓','📚','💻','🛒','🍽️'].map((x,i)=>`<i class="${i===2?'on':''}">${x}</i>`).join('')+'</div><div class="ft"><span>Скасувати</span><div class="go">Зберегти</div></div></div>',
+ stats:()=>sub('Статистика')+nav9('Січень 2027')+'<div class="crd ce"><small>Дохід</small><span class="sum">$1 240</span><small class="ex">Очікується: <b>$2 100</b></small></div><div class="tl">'+[['<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>','29','Візити'],['<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.7"/>','21','Клієнти'],['<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 6"/>','78%','Зайнято'],['<rect x="4" y="4" width="16" height="16" rx="4" stroke-dasharray="4 3"/>','8','Вільні вікна']].map(x=>`<div class="crd"><svg viewBox="0 0 24 24">${x[0]}</svg><b class="n">${x[1]}</b><small>${x[2]}</small></div>`).join('')+'</div>'+bar(2)
+};
+let mode='online',time='14:00';
+const hero=()=>{
+ const o=mode==='online';
+ $('wd').textContent=o?'Даєш посилання, і клієнт сам обирає послугу й час.':'Домовляєшся в чаті й вносиш запис.';
+ $('nl').innerHTML=o?'<h3>Клієнт обирає час</h3><p>Сторінка відкривається в браузері. Застосунок і реєстрація клієнту не потрібні. Для зв\'язку він лишає Instagram, Telegram або телефон. Спробуй натиснути інший час.</p>':'<h3>Надсилаєш вільні вікна</h3><p>YOi сам складає з них готове повідомлення. Копіюєш його в Direct або сторіс.</p>';
+ $('nr').innerHTML=o?'<h3>Ти бачиш запис одразу</h3><p>Приходить сповіщення, а вільне вікно стає записом. Клієнт одразу зберігається у твоїй базі, і йому легко написати.</p>':'<h3>Записуєш у вільне вікно</h3><p>Торкаєшся вікна, обираєш клієнта й послугу. Ціна підставляється сама. Спробуй натиснути вільне вікно.</p>';
+ $('p1').classList.toggle('lt',o);$('p1').innerHTML=st+(o?`<div class="who"><span class="av">А</span><span><b>Анна</b><span class="fre">Без реєстрації</span></span></div><div class="box"><div class="hs"><i>✓</i><b>Послуга</b><em>Змінити</em></div><div class="ln on"><span>💅 Манікюр</span><span>$40</span></div></div><div class="box"><div class="hs"><i>2</i><b>День і час</b></div><p class="vt">Вільний час, четвер, 14 січня</p><div class="tm">${T.map(x=>`<button type="button" data-t="${x}" aria-pressed="${x===time}">${x}</button>`).join('')}</div></div><div class="box"><div class="sm"><span class="mu">Коли</span><b>14 січня, ${time}</b></div><div class="sm"><span class="mu">Разом</span><b class="tt">$40</b></div><div class="go">Записатися</div></div>`
+ :`<div class="who"><span class="av" style="border-radius:50%">А</span><span><b>Анастасія</b><span class="mu">Direct</span></span></div><div class="msg">Привіт! Коли є вільне віконце на манікюр?</div><div class="msg me">Привіт! Ось вільні вікна:<br>14.01-11:00/14:00/17:00<br>15.01-9:00/11:00<br>18.01-14:00/17:00</div><div class="msg">Хочу 14 січня о ${time}!</div><div class="msg me">Записано, до зустрічі!</div>`);
+ $('p2').innerHTML=st+`<div class="ban"><span>${o?bell:tick}</span><span><b>${o?'Новий онлайн-запис':'Запис додано'}</b><span class="mu">Анастасія, 14 січня о ${time}</span></span></div>${top9(o)}${week}`+row('9:00','Альона','Френч · $45')+T.map(x=>x===time?row(x,'Анастасія','Манікюр гель-лак · $40','nw'):o?free(x):`<button type="button" data-t="${x}" class="rw fr"><time>${x}</time><b>Вільне віконце</b><em>Записати</em></button>`).join('');
+};
+for(const id of ['p1','p2'])$(id).onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;time=b.dataset.t;hero();$('p1').querySelector(`[data-t="${time}"]`)?.focus()};
+
+const I={plan:'<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>',cal:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/>',send:'<path d="M21 3 10 14M21 3l-7 18-4-7-7-4Z"/>',ppl:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.7"/>',mv:'<path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/>',mo:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M3 15h18M9 3v18"/>',st:'<path d="M3 3v18h18M7 15l4-4 3 3 6-6"/>'};
+const icon=k=>`<span class="ico"><svg viewBox="0 0 24 24">${k==='bell'?'<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20h4"/>':I[k]}</svg></span>`;
+const NM=['Альона','Марта','Оля','Ірина','Катя','Настя','Юля','Соня','Віка','Даша','Лєра','Таня'],HR=['9:00','10:30','12:00','14:00','15:30','17:00','18:30','19:30','20:00'],HU=['#f28aa5','#f7b08a','#d99bf0','#a99bf5'];
+$('wall').innerHTML=Array.from({length:9},(_,c)=>`<div>${HR.concat(HR.slice(0,3)).map((h,i)=>{const n=(c*5+i*7)%11,busy=n<5;return `<span class="${busy?'f':''}"><b>${h}</b>${busy?NM[(c*3+i)%12]:'Вільно'}</span>`}).join('')}</div>`).join('');
+const cells=[...$('wall').querySelectorAll('span')],lit=[];let seed=7;
+const spark=()=>{const free=cells.filter((x,i)=>!x.className&&i%12>1&&i>36);if(!free.length)return;seed=(seed*31+11)%997;const x=free[seed%free.length];x.className='l';x.style.setProperty('--c',HU[seed%4]);x.lastChild.textContent=NM[seed%12];lit.push(x);if(lit.length>9){const o=lit.shift();o.className='';o.lastChild.textContent='Вільно'}};
+const TIP=[['send','Вільні вікна в Direct','Готовим текстом'],['sun','Графік дня о 8:00','Хто сьогодні прийде'],['ppl','Історія клієнта','Що робили минулого разу'],['cal','Календарі поруч','iPhone і Google']];
+let took=0,tip9=0;
+const LV=['day','month','windows','cabinet','stats'],NW=[['Анастасія','14 січня о 14:00'],['Марта','15 січня о 11:00'],['Оля','18 січня о 9:00']];
+$('lv').innerHTML=LV.map(n=>`<div class="lv9">${st}${SCR[n]()}</div>`).join('');
+$('c2').innerHTML=icon('st')+'<span><b>$1 240</b>Дохід за січень</span>';
+const live=()=>{$('lv').querySelectorAll('.lv9').forEach((x,i)=>{x.classList.toggle('on',i===took%5);x.classList.toggle('past',i<took%5)});
+ const n=NW[took%3];$('c1').innerHTML=icon('bell')+`<span><b>Новий онлайн-запис</b>${n[0]}, ${n[1]}</span>`};
+const hint=()=>{const t=TIP[tip9%4];$('c3').innerHTML=icon(t[0])+`<span><b>${t[1]}</b>${t[2]}</span>`};
+let beat=0;for(let i=0;i<7;i++)spark();live();hint();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(document.hidden||$('lv').getBoundingClientRect().bottom<0)return;spark();if(++beat%2)return;took++;live();tip9++;hint()},1600);
+const W=[['Майстри манікюру','Перукарі','Барбери','Бровісти','Лешмейкери','Візажисти','Косметологи','Масажисти','Тату-майстри','Колористи','Майстри депіляції','Стилісти'],['Тренери','Репетитори','Фотографи','Інструктори з йоги','Грумери','Майстри педикюру','Психологи','Логопеди','Викладачі музики','Майстри пірсингу','Дієтологи','Автоінструктори']];
+$('who').innerHTML=W.map((r,i)=>{const l=r.map(x=>`<li>${x}</li>`).join('');return `<div class="mq${i?' back':''}"><ul>${l}</ul><ul aria-hidden="true">${l}</ul></div>`}).join('');
+const S=[
+['Додай послуги й ціни','<p>Відкрий <b>Кабінет</b>, потім <b>Мої послуги</b> і натисни <b>+</b>.</p><p>Саме ці послуги клієнт побачить на твоїй сторінці.</p>',
+ page('services')],
+['Відкрий вільні вікна','<p>У <b>Розкладі</b> натисни календар із плюсом угорі. Обери дні та години, коли приймаєш.</p><p>Торкнись назви дня, щоб обрати всі такі дні місяця.</p>',
+ page('windows')],
+['Створи сторінку запису','<p>У <b>Кабінеті</b> натисни <b>Увімкнути онлайн-запис</b>. Увімкни <b>Приймати записи онлайн</b>, впиши адресу й збережи.</p><p>Адресу потім не можна змінити, тож перевір її двічі.</p>',
+ page('online')],
+['Постав посилання в Instagram','<p>У <b>Кабінеті</b> натисни <b>Скопіювати</b> і додай посилання в профіль Instagram: <b>Редагувати профіль</b>, потім <b>Посилання</b>.</p><p>Його можна також надіслати клієнту в Direct.</p>',
+ page('cabinet')],
+['Клієнт записується сам','<p>Він обирає послугу, день і час та лишає контакт. Тобі приходить сповіщення, а запис уже стоїть у <b>Розкладі</b>.</p><p>Усі нові онлайн-записи зібрані під дзвіночком.</p>',
+ ph('',sub('Сповіщення')+'<p class="mu" style="margin:0 0 8px">Сьогодні</p>'+[['Анастасія','Манікюр гель-лак','14 січня о 14:00'],['Марта','Френч','15 січня о 11:00'],['Оля','Педикюр','18 січня о 9:00']].map(x=>`<div class="rw"><span><b>${x[0]}</b><small>${x[1]}, ${x[2]}</small></span></div>`).join(''))]
+];
+const svc=['Додай послуги й ціни','<p>Відкрий <b>Кабінет</b>, потім <b>Мої послуги</b> і натисни <b>+</b>.</p><p>Під час запису ціна підставиться сама.</p>',S[0][2]];
+const cli=['Додай клієнтів','<p>У вкладці <b>Клієнти</b> натисни <b>+</b> і впиши ім\'я або нік. Телефон можна додати пізніше.</p><p>Історія записів збиратиметься в картці клієнта.</p>',
+ ph('','<div class="hd"><b>Новий клієнт</b></div><div class="fld"><small>Ім\'я</small>Анастасія</div><div class="fld"><small>Нік в Instagram</small>@anastasia_yoi</div><div class="fld"><small>Телефон</small>+380</div><div class="go hit" style="margin-top:14px">Додати</div>')];
+const snd=['Надішли вільні вікна','<p>У <b>Розкладі</b> натисни літачок угорі. YOi збере вільні вікна в готовий текст.</p><p>Скопіюй його в Direct чи сторіс або надішли клієнту.</p>',
+ ph('','<div class="hd"><b>Надіслати графік</b></div><div class="box" style="font-weight:600;line-height:1.7">14.01-16:00<br>15.01-9:00<br>18.01-14:00/17:00<br>19.01-9:00</div><div class="fld hit" style="text-align:center;font-weight:600">Скопіювати</div><div class="go">Надіслати</div>')];
+const bk=['Запиши клієнта','<p>Торкнись вільного віконця, обери клієнта й послугу та натисни <b>Записати</b>.</p><p>Щоб перенести чи скасувати запис, торкнись його в <b>Розкладі</b>.</p>',
+ ph('','<div class="hd"><b>Записати клієнта</b></div><p class="mu" style="margin:0 0 10px">Четвер, 14 січня о 14:00</p><div class="fld"><small>Хто прийде</small>Анастасія</div><div class="box"><b>Послуга</b><div class="ln on"><span>Манікюр гель-лак</span><span>$40</span></div><div class="ln"><span>Френч</span><span>$45</span></div></div><div class="go hit">Записати</div>')];
+const P={self:[svc,cli,S[1],snd,bk],online:S};
+const C=['#f28aa5','#f7a98a','#d99bf0','#a99bf5','#f7c08a','#f28aa5'];
+const inner=h=>{const t=document.createElement('template');t.innerHTML=h;const c=t.content.querySelector('.sc');c.querySelector('.st').remove();return c.innerHTML};
+const setMode=m=>{mode=m;hero();
+ for(const b of document.querySelectorAll('[data-m]'))b.setAttribute('aria-pressed',b.dataset.m===m);
+ $('sh').textContent=m==='self'?"П'ять кроків до першого запису":"П'ять кроків до першого онлайн-запису";
+ $('also').innerHTML=m==='self'?'Захочеш, щоб клієнти записувалися самі? <a href="#online">Подивись, як увімкнути онлайн-запис</a>':'Онлайн-запис не заважає записувати вручну. <a href="#self">Подивись, як це робити</a>';
+ $('hold').innerHTML=`<div class="ph"><div class="sc"><div class="bar9">${st}</div>${P[m].map(s=>`<div class="lay">${inner(s[2])}</div>`).join('')}</div></div>`;
+ $('ol').innerHTML=P[m].map((s,i)=>`<li style="--c:${C[i]}"><div class="tx"><span class="stop"></span><small>Крок ${i+1}</small><h3>${s[0]}</h3>${s[1]}</div><div class="pn" aria-hidden="true">${s[2]}</div></li>`).join('')+`<li style="--c:${C[5]}"><div class="tx"><span class="stop"></span><small>Готово</small><h3>${m==='self'?'Перший запис у розкладі':'Твій <span style="white-space:nowrap">онлайн-запис</span> працює'}</h3><p>${m==='self'?'Далі так само: торкаєшся вільного вікна й записуєш.':'Нові записи самі з\'являтимуться в розкладі.'}</p><div class="cta"><a href="https://apps.apple.com/app/id6830248587"><img src="../img/badge-uk.svg" alt="Завантажити в App Store"></a></div></div></li>`;
+ draw()};
+let len=0,marks=[],lastLen=0,R9=0;
+// the line turns only in the empty space between blocks: long straight runs, big round corners.
+// marks = [page y, length]: how much of the line is drawn when the reading point reaches that y
+const draw=()=>{
+ const home=$('vhome'),W=home.clientWidth;if(!W)return;
+ const o=home.getBoundingClientRect(),at=(e,fx=.5,fy=.5)=>{const b=e.getBoundingClientRect();return{x:b.left-o.left+b.width*fx,y:b.top-o.top+b.height*fy}},q=a=>document.querySelector(a),mid=(a,b)=>(at(a,0,1).y+at(b,0,0).y)/2;
+ const dots=[...$('ol').querySelectorAll('.stop')].map(e=>at(e)),x=dots[0].x,wide=innerWidth>860,mx=wide?Math.min(W-9,W/2+610):W-9,lx=9;
+ const st0=at($('start'),0,0).y,top9=at($('mess'),0,0).y,bot9=at($('mess'),0,1).y,cards=q('.pain ul'),sick=q('.sick .w'),pick=$('pick'),cmp=$('cmp');
+ const y0=at($('why'),0,0).y+(wide?46:22),P=$('ink');let d='',cx=0;marks=[];
+ const mark=y=>{P.setAttribute('d',d);marks.push([y,P.getTotalLength()])};
+ const turn=(to,y,r)=>{const k=to>cx?1:-1;r=Math.min(r,Math.abs(to-cx)/2);d+=`V${y-r}`;mark(y-r);d+=`Q${cx} ${y} ${cx+k*r} ${y}H${to-k*r}Q${to} ${y} ${to} ${y+r}`;mark(y+r);cx=to};
+ const swing=(to,y1,y2)=>{d+=`V${y1}`;mark(y1);d+=`C${cx} ${y1+(y2-y1)*.62} ${to} ${y1+(y2-y1)*.36} ${to} ${y2}`;mark(y2);cx=to};
+ const r0=wide?130:30;d=`M-4 ${y0}`;marks.push([y0-(wide?330:260),0]);d+=`H${mx-r0}Q${mx} ${y0} ${mx} ${y0+r0}`;cx=mx;mark(y0+r0);
+ if(wide){turn(x,mid(cards,sick),84);swing(mx,at(pick,0,1).y-140,at(pick,0,1).y+170);turn(x,st0+58,130);swing(mx,at(cmp,0,1).y-140,at(cmp,0,1).y+170)}
+ else{turn(lx,mid(cards,q('.sick h2')),28);turn(mx,mid(sick,q('.feat h2')),28);turn(lx,mid(pick,q('.ask h2')),28);swing(x,st0+30,st0+120);turn(mx,mid($('also'),q('.vs h2')),28)}
+ d+=`V${bot9}`;mark(bot9);
+ for(const i of ['rail','ink'])$(i).setAttribute('d',d);len=P.getTotalLength();
+ $('line').setAttribute('width',W);$('line').setAttribute('height',home.offsetHeight);$('node').setAttribute('transform',`translate(${wide?W/2-569:31} ${y0})`);
+ const span=bot9-y0,stops=a=>a.map(c=>`<stop offset="${Math.max(0,Math.min(1,(c[0]-y0)/span))}" stop-color="${c[1]}" stop-opacity="${c[2]??1}"/>`).join('');
+ for(const g of ['lg','rg']){$(g).setAttribute('y1',y0);$(g).setAttribute('y2',bot9)}
+ $('lg').innerHTML=stops([[y0,'#f28aa5'],[at(cards).y,'#f28aa5'],[at(sick).y,'#f7b08a'],[at(pick).y,'#d99bf0'],[at(q('.stage')).y,'#a99bf5'],...dots.map((p,i)=>[p.y,C[i]]),[at(cmp).y,'#d99bf0'],[top9,'#a99bf5'],[top9+420,'#f28aa5'],[bot9,'#f28aa5']]);
+ $('rg').innerHTML=stops([[y0,'#2c252c'],[top9-60,'#2c252c'],[top9+120,'#2c252c',0],[bot9,'#2c252c',0]]);
+ P.style.strokeDasharray=len+' '+len;
+ // the last turn lives inside the pinned finale, so it always meets the icon
+ const pin=$('pin').getBoundingClientRect(),k=$('mark'),h=k.offsetWidth/2,kb=k.getBoundingClientRect(),ix=kb.left+kb.width/2-pin.left,iy=kb.top+kb.height/2-pin.top,px=mx+o.left-pin.left;R9=wide?140:44;
+ const L=$('last').firstChild;L.setAttribute('d',`M${px} ${iy-R9}Q${px} ${iy} ${px-R9} ${iy}H${ix}`);lastLen=L.getTotalLength();L.style.strokeDasharray=lastLen+' '+lastLen;follow()};
+const reach=y=>{const m=marks;if(!m.length||y<=m[0][0])return 0;for(let i=1;i<m.length;i++)if(y<=m[i][0]){const a=m[i-1],b=m[i];return a[1]+(b[1]-a[1])*(y-a[0])/Math.max(1,b[0]-a[0])}return len};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const follow=()=>{
+ if(!len)return;const top=$('vhome').getBoundingClientRect().top,tip=innerHeight*.6;
+ const b=$('mess').getBoundingClientRect(),t=(68-b.top)/(b.height-(innerHeight-68)),k9=$('mark').getBoundingClientRect(),up=k9.top+k9.height/2-R9;
+ const ez=(a,z)=>{const q=Math.max(0,Math.min(1,(t-a)/(z-a)));return q*q*(3-2*q)},s1=still?1:ez(-.3,.05),s2=still?1:ez(.05,.33);
+ // in the finale the tip settles level with the icon, waits, then turns into it
+ $('ink').style.strokeDashoffset=len-reach(tip+(up-tip)*s1-top);
+ $('last').firstChild.style.strokeDashoffset=lastLen*(1-s2);$('last').style.visibility=t>=0||still?'visible':'hidden';
+ const eat=still?1:ez(.32,.48),born=still?1:ez(.42,.52),e9=$('last').firstChild.getPointAtLength(lastLen*s2);$('pt').setAttribute('transform',`translate(${e9.x} ${e9.y}) scale(${(.75+eat*1.5+.12*Math.sin(eat*Math.PI*5)).toFixed(3)})`);$('pt').style.opacity=1-born;
+ const li=[...$('ol').children];let n=-1;li.forEach((x,i)=>{if(x.querySelector('.stop').getBoundingClientRect().top+9<=tip)n=i});
+ li.forEach((x,i)=>{x.classList.toggle('on',i===n);x.classList.toggle('past',i<n)});
+ const k=Math.max(0,Math.min(n,4));$('hold').style.setProperty('--c',C[k]);
+ $('hold').querySelectorAll('.lay').forEach((x,i)=>{x.classList.toggle('on',i===k);x.classList.toggle('past',i<k)})};
+let wait=0;const queue=()=>{if(!wait)wait=requestAnimationFrame(()=>{wait=0;follow()})};
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);const size=new ResizeObserver(()=>draw());size.observe($('vhome'));
+setMode(mode);
+for(const b of document.querySelectorAll('[data-m]'))b.onclick=()=>{if(mode===b.dataset.m)return;setMode(b.dataset.m);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const i of ['p1','p2'])$(i).animate([{opacity:.15,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})};
+
+const rr=(t,b,x,c='')=>row(t,b,x,c);
+const F=[
+['cal','Весь день на одному екрані','Записи, вікна, справи й твої календарі','#f28aa5',()=>page('day')],
+['ppl','База клієнтів','Історія, контакти й чат в один дотик','#f7a98a',()=>`<div class="box"><div class="who" style="margin:0"><span class="av">А</span><span><b>Анастасія</b><span class="mu">@anastasia_yoi</span></span></div></div><div class="two" style="margin-bottom:12px"><div class="go">Написати</div><div class="fld" style="margin:0;display:grid;place-items:center;font-weight:600;border-radius:99px">Подзвонити</div></div><p class="mu" style="margin:0 0 8px">Історія записів</p>${rr('17.12','Манікюр гель-лак','$40')}${rr('26.11','Френч','$45')}`],
+['st','Дохід за місяць','Рахується сам: що вже є і що очікується','#f28aa5',()=>page('stats')],
+['send','Графік готовим текстом','Відповідь на «Коли є вільне?» за секунду','#d99bf0',()=>`<div class="box"><b>Надіслати графік</b><div style="font-weight:600;line-height:1.8">14.01-16:00<br>15.01-9:00<br>18.01-14:00/17:00<br>19.01-9:00</div></div><div class="go">Скопіювати</div><div class="msg me new" style="margin-top:22px;box-shadow:none">Привіт! Ось вільні вікна 🤍</div>`],
+['mv','Перенести чи скасувати','Два дотики, і клієнту є що надіслати','#a99bf5',()=>page('booking')],
+['mo','Місяць таблицею','Видно, де ще є вільний час','#f7b08a',()=>page('month')],
+['plan','Особисті справи','Йога, навчання чи обід поруч із записами','#d99bf0',()=>page('plan')],
+['sun','Графік дня','Нагадування у вибраний час','#f7c08a',()=>page('daily')]
+];
+$('tabs').insertAdjacentHTML('beforeend',F.map((f,i)=>`<button type="button" role="tab" id="tab${i}" aria-controls="show" style="--c:${f[3]}"><span class="ico"><svg viewBox="0 0 24 24">${I[f[0]]}</svg></span><span><b>${f[1]}</b><span>${f[2]}</span></span></button>`).join(''));
+const tabs=[...$('tabs').querySelectorAll('button')],slim=matchMedia('(max-width:860px)');let cur=0;
+const seat=()=>{const t=tabs[cur];slim.matches?t.after($('show')):$('pick').append($('show'));$('hl').style.top=t.offsetTop+'px';$('hl').style.height=t.offsetHeight+'px'};
+const choose=(i,focus)=>{cur=i;tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});$('show').style.setProperty('--c',F[i][3]);$('show').setAttribute('aria-labelledby','tab'+i);$('show').innerHTML=`<div class="pane">${F[i][4]()}</div>`;seat();if(focus)tabs[i].focus({preventScroll:true})};
+tabs.forEach((t,i)=>{t.onclick=()=>choose(i);t.onkeydown=e=>{const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();choose((i+k+tabs.length)%tabs.length,true)}}});
+choose(0);slim.onchange=seat;
+
+const D=[['9:00','Альона','Френч','Telegram','#a99bf5','Привіт, Альоно! Мені дуже шкода, але сьогоднішній запис о 9:00 доведеться скасувати. Напиши, коли тобі зручно, знайдемо інший час 🤍'],['14:00','Анастасія','Манікюр гель-лак','Instagram','#f28aa5','Привіт, Анастасіє! Мені дуже шкода, але сьогоднішній запис о 14:00 доведеться скасувати. Напиши, коли тобі зручно, знайдемо інший час 🤍'],['19:00','Марта','Педикюр','SMS','#f7b08a','Привіт, Марто! Мені дуже шкода, але сьогоднішній запис о 19:00 доведеться скасувати. Напиши, коли тобі зручно, знайдемо інший час 🤍']];
+$('day3').innerHTML=D.map(d=>`<button type="button" style="--c:${d[4]}"><time>${d[0]}</time><span><b>${d[1]}</b><small>${d[2]}</small></span><em>${d[3]}</em></button>`).join('');
+const day3=[...$('day3').children],write=i=>{const d=D[i];day3.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('sm').style.setProperty('--c',d[4]);$('sm').innerHTML=`<div class="pane"><div class="to"><span class="av">${d[1][0]}</span><span><b>${d[1]}</b><span class="mu">${d[2]}, сьогодні о ${d[0]}</span></span></div><div class="msg me">${d[5]}</div><div class="go">${d[3]==='SMS'?'Написати SMS':'Написати в '+d[3]}</div></div>`};
+day3.forEach((b,i)=>b.onclick=()=>write(i));write(1);
+
+const bits=[...document.querySelectorAll('.bit')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const seg9=(t,a,b)=>{const x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x)};
+const mess=()=>{const b=$('mess').getBoundingClientRect();if(!b.height||b.top>innerHeight*1.5)return;
+ const t=calm?1:Math.max(0,Math.min(1,(68-b.top)/(b.height-(innerHeight-68)))),m=$('mark').getBoundingClientRect(),o=$('in9').getBoundingClientRect(),z=o.width/$('in9').offsetWidth||1;
+ const tx=(m.left+m.width/2-o.left)/z,ty=(m.top+m.height/2-o.top)/z,big=innerWidth>860;
+ bits.forEach((e,i)=>{const [x,y,a]=(big?e.dataset.p:e.dataset.m).split(',').map(Number),k=seg9(t,.3+[.02,0,.01,.04,.03][i],.42+[.02,0,.01,.04,.03][i]);e.style.transform=`translate(${x+(tx-e.offsetWidth/2-x)*k}px,${y+(ty-e.offsetHeight/2-y)*k}px) rotate(${a*(1-k)+k*(i%2?24:-24)}deg) scale(${1-.86*k})`;e.style.opacity=1-seg9(k,.75,1)});
+ const c=seg9(t,.24,.33),h=$('chs').querySelector('h2');h.style.opacity=1-c;h.style.transform=`translateY(${-24*c}px)`;
+ const n=seg9(t,.41,.52),f=seg9(t,.52,.66);$('mark').style.opacity=n;$('mark').style.transform=`scale(${.12+.88*n+.1*Math.sin(Math.PI*seg9(t,.46,.62))})`;
+ $('ft9').style.opacity=f;$('ft9').style.transform=`translateY(${(1-f)*24}px)`;$('ft9').style.visibility=f?'visible':'hidden'};
+addEventListener('scroll',()=>requestAnimationFrame(mess),{passive:true});addEventListener('resize',mess);mess();
+
+const G=[
+['online','Онлайн-запис',[
+ ['Як створити сторінку запису?',['Відкрий <b>Кабінет</b> і натисни <b>Увімкнути онлайн-запис</b>.','Увімкни <b>Приймати записи онлайн</b>.','Впиши адресу сторінки, ім\'я та, якщо хочеш, спеціальність і соцмережі.','Натисни галочку вгорі, щоб зберегти.'],'Адресу сторінки не можна змінити після збереження. Якщо в ній помилка, напиши в підтримку.'],
+ ['Де взяти посилання для Instagram?',['Відкрий <b>Кабінет</b>: посилання стоїть під рядком <b>Онлайн-запис</b>.','Натисни <b>Скопіювати</b>.','В Instagram обери <b>Редагувати профіль</b>, потім <b>Посилання</b>, і встав його.']],
+ ['Як дізнаватися про нові записи?',['Відкрий <b>Кабінет</b>, потім <b>Онлайн-запис</b>.','Увімкни <b>Сповіщати про нові записи</b> й дозволь сповіщення.','Усі нові записи також є під дзвіночком у <b>Розкладі</b>.']],
+ ['Як тимчасово закрити запис?',['Відкрий <b>Кабінет</b>, потім <b>Онлайн-запис</b>.','Вимкни <b>Приймати записи онлайн</b>.'],'Наявні записи й налаштування залишаться.']]],
+['schedule','Розклад і вікна',[
+ ['Як відкрити вікна на місяць?',['У <b>Розкладі</b> натисни календар із плюсом угорі.','Обери дні та години.','Натисни <b>Додати вікна</b>.']],
+ ['Як записати клієнта вручну?',['Торкнись вільного віконця.','Обери клієнта з бази або впиши нове ім\'я.','Обери послугу й натисни <b>Записати</b>.']],
+ ['Як перенести чи скасувати запис?',['Торкнись запису в <b>Розкладі</b>.','Обери <b>Перенести</b> або <b>Скасувати запис</b>.','Надішли клієнту готове повідомлення.']],
+ ['Як надіслати вільні вікна?',['У <b>Розкладі</b> натисни літачок угорі.','Перевір текст і формат.','Натисни <b>Скопіювати</b> або <b>Надіслати</b>.']]]],
+['clients','Клієнти',[
+ ['Як додати клієнта?',['Відкрий вкладку <b>Клієнти</b> і натисни <b>+</b>.','Впиши ім\'я або нік. Телефон додавати необов\'язково.','Натисни <b>Додати</b>.']],
+ ['Де історія записів?',['Знайди клієнта за ім\'ям, ніком або телефоном.','Відкрий картку: там заплановані й минулі записи.']]]],
+['services','Послуги й ціни',[
+ ['Як додати послугу?',['Відкрий <b>Кабінет</b>, потім <b>Мої послуги</b>.','Натисни <b>+</b>, впиши назву й ціну.']]]],
+['plans','Справи й календар',[
+ ['Як підключити свій календар?',['Відкрий <b>Кабінет</b>, потім <b>Календарі</b>.','Обери <b>Календар iPhone</b> або <b>Google Календар</b> і дозволь доступ.'],'YOi лише читає події. Він нічого не змінює й не зберігає.'],
+ ['Як отримувати графік дня?',['Відкрий <b>Кабінет</b>, потім <b>Графік дня</b>.','Увімкни <b>Графік дня</b> та обери час.']]]],
+['account','Акаунт',[
+ ['Як змінити валюту чи тему?',['Відкрий <b>Кабінет</b> і натисни значок профілю вгорі праворуч.','Обери потрібне в рядку <b>Валюта</b> або в розділі <b>Тема</b>.']],
+ ['Як видалити акаунт?',['Відкрий <b>Кабінет</b>, натисни значок профілю та знайди розділ <b>Акаунт</b>.','Натисни <b>Видалити акаунт</b> і підтвердь.'],'Усі дані буде видалено назавжди.']]]
+];
+$('toc').innerHTML=G.map(g=>`<a href="#g-${g[0]}">${g[1]}</a>`).join('');
+$('gl').innerHTML=G.map((g,i)=>`<section id="g-${g[0]}"><h2>${g[1]}</h2>${g[2].map((q,j)=>`<details${i+j?'':' open'}><summary>${q[0]}</summary><ol>${q[1].map(s=>`<li><span>${s}</span></li>`).join('')}</ol>${q[2]?`<p class="tip">${q[2]}</p>`:''}</details>`).join('')}</section>`).join('');
+
+const route=()=>{const h=location.hash.slice(1),g=h==='guide'||h.startsWith('g-');$('vhome').hidden=g;$('vguide').hidden=!g;$('navg').toggleAttribute('aria-current',g);if(P[h])setMode(h);const t=P[h]?$('start'):h&&$(h);if(!t||h==='guide'||h==='home')scrollTo({top:0,behavior:'instant'});else t.scrollIntoView({behavior:'instant'})};
+addEventListener('hashchange',route);if(location.hash)route();
+}
+</script>
 </body>
 </html>
