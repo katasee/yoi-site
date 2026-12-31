@@ -4,8 +4,10 @@ Static site (HTML + CSS + JS, no build step).
 
 - `/` picks `/en/` or `/uk/` by browser language
 - `/privacy/`, `/support/` — required by the App Store
-- `uk/index.html` — self-contained landing (styles, script and drawn app screens inside)
-- `story/`, `style.css`, `reveal.js` — used by `/en/`
+- `uk/index.html`, `en/index.html` — self-contained landings (styles, script and drawn app screens inside).
+  Same markup and script, only the text differs: change both together
+- `style.css` — used by the root page
+- `story/`, `reveal.js` — from the previous landing, no longer used
 
 ## Deploy
 
