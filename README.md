@@ -4,7 +4,8 @@ Static site (HTML + CSS + JS, no build step).
 
 - `/` picks `/en/` or `/uk/` by browser language
 - `/privacy/`, `/support/` — required by the App Store
-- `story/` — scroll animation on the landing
+- `uk/index.html` — self-contained landing (styles, script and drawn app screens inside)
+- `story/`, `style.css`, `reveal.js` — used by `/en/`
 
 ## Deploy
 
