@@ -119,6 +119,7 @@ button.rw{width:100%}@media(min-width:861px){.also{padding-right:calc(50% + 30px
 .mq li::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--fill);margin:0 clamp(18px,2.4vw,34px)}.mq.back li{color:#8d828a}
 @keyframes mq{to{transform:translateX(-50%)}}
 #vhome{position:relative}#vhome>*{position:relative;z-index:1}#vhome>#line{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible}
+#vhome>#inks{position:absolute;left:0;top:0;z-index:0;pointer-events:none}#inks>*{position:absolute;will-change:transform}#inks>div{width:4px;overflow:hidden}#inks i{display:block;height:100%;will-change:transform}#inks path{fill:none;stroke-width:4}
 #line path,#last path{fill:none;stroke-width:4;stroke-linecap:round}
 /* app screens */
 .sc b,.pane b{font-weight:600}.sc .rw,.pane .rw{border-radius:20px;background:linear-gradient(#292329,#1f1a1f);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
@@ -271,7 +272,7 @@ details li b{color:var(--ink);font-weight:600}.tip{margin:0 0 22px;padding:13px 
 </div></div>
 
 <div id="vhome">
-<svg id="line" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" x2="0"></linearGradient><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="0" x2="0"></linearGradient></defs><path id="rail" stroke="url(#rg)"/><path id="ink" stroke="url(#lg)"/><g id="node"><circle r="24" fill="#f28aa5" opacity=".16"/><circle r="15" fill="#f28aa5" opacity=".2"/><circle r="11" fill="#0b080b"/><circle r="7" fill="#f28aa5"/></g></svg>
+<svg id="line" aria-hidden="true"><defs><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="0" x2="0"></linearGradient></defs><path id="rail" stroke="url(#rg)"/><g id="node"><circle r="24" fill="#f28aa5" opacity=".16"/><circle r="15" fill="#f28aa5" opacity=".2"/><circle r="11" fill="#0b080b"/><circle r="7" fill="#f28aa5"/></g></svg><div id="inks" aria-hidden="true"></div>
 <header class="hero" id="home">
 <div class="first"><div class="wall" id="wall" aria-hidden="true"></div><div class="w in">
 <div class="say">
@@ -424,7 +425,7 @@ const setMode=m=>{mode=m;hero();
  $('hold').innerHTML=`<div class="ph"><div class="sc"><div class="bar9">${st}</div>${P[m].map(s=>`<div class="lay">${inner(s[2])}</div>`).join('')}</div></div>`;
  $('ol').innerHTML=P[m].map((s,i)=>`<li style="--c:${C[i]}"><div class="tx"><span class="stop"></span><small>Step ${i+1}</small><h3>${s[0]}</h3>${s[1]}</div><div class="pn" aria-hidden="true">${s[2]}</div></li>`).join('')+`<li style="--c:${C[5]}"><div class="tx"><span class="stop"></span><small>Done</small><h3>${m==='self'?'Your first booking is in':'Your <span style="white-space:nowrap">online booking</span> is live'}</h3><p>${m==='self'?'Then it’s the same every time: tap a free window and book.':'New bookings will appear in your schedule by themselves.'}</p><div class="cta"><a href="https://apps.apple.com/app/id6830248587"><img src="../img/badge-en.svg" alt="Download on the App Store"></a></div></div></li>`;
  draw()};
-let len=0,marks=[],inkAt=-1,stepAt=-2,edge9=0,geom=null,glide=null;
+let runs=[],stepY=[],head=null,stepAt=-2,edge9=0,geom=null,glide=null;
 // The finale's own piece of line lives inside the pinned block, so nothing has to be stitched to the scrolling page.
 // Everything is measured here, only when the layout changes; frames never measure it again.
 const bits=[...document.querySelectorAll('.bit')];
@@ -433,45 +434,46 @@ const geo=()=>{const pin=$('pin'),r=pin.getBoundingClientRect(),k=$('mark'),f=k.
  L.setAttribute('d',`M${px} 0V${iy-R}Q${px} ${iy} ${px-R} ${iy}H${ix}`);const all=L.getTotalLength();L.style.strokeDasharray=all+' '+all;$('eg').setAttribute('y2',Math.min(420,iy-R));
  geom={ix,iy,L,all,down:iy-R,vh:pin.offsetHeight+68,run:$('mess').offsetHeight-pin.offsetHeight,tx:(ix-(o.left-r.left))/z,ty:(iy-(o.top-r.top))/z,fresh:1,bits:bits.map(e=>[e.offsetWidth/2,e.offsetHeight/2])}};
 // the line turns only in the empty space between blocks: long straight runs, big round corners.
-// marks = [page y, length]: how much of the line is drawn when the reading point reaches that y
+// The coloured line is made of pieces. A straight run only slides (no repainting at all), a turn redraws just its own small box.
 const draw=()=>{
  const home=$('vhome'),W=home.clientWidth;if(!W)return;
  const o=home.getBoundingClientRect(),at=(e,fx=.5,fy=.5)=>{const b=e.getBoundingClientRect();return{x:b.left-o.left+b.width*fx,y:b.top-o.top+b.height*fy}},q=a=>document.querySelector(a),mid=(a,b)=>(at(a,0,1).y+at(b,0,0).y)/2;
- const dots=[...$('ol').querySelectorAll('.stop')].map(e=>at(e)),x=dots[0].x,wide=innerWidth>860,mx=wide?Math.min(W-9,W/2+610):W-9,lx=9;
- const st0=at($('start'),0,0).y,top9=at($('mess'),0,0).y,cards=q('.pain ul'),sick=q('.sick .w'),pick=$('pick'),cmp=$('cmp');
- const y0=at($('why'),0,0).y+(wide?46:22),P=$('ink');let d='',cx=0;marks=[];
- const mark=y=>{P.setAttribute('d',d);marks.push([y,P.getTotalLength()])};
- const turn=(to,y,r)=>{const k=to>cx?1:-1;r=Math.min(r,Math.abs(to-cx)/2);d+=`V${y-r}`;mark(y-r);d+=`Q${cx} ${y} ${cx+k*r} ${y}H${to-k*r}Q${to} ${y} ${to} ${y+r}`;mark(y+r);cx=to};
- const swing=(to,y1,y2)=>{d+=`V${y1}`;mark(y1);d+=`C${cx} ${y1+(y2-y1)*.62} ${to} ${y1+(y2-y1)*.36} ${to} ${y2}`;mark(y2);cx=to};
- const r0=wide?130:30;d=`M-4 ${y0}`;marks.push([y0-(wide?330:260),0]);d+=`H${mx-r0}Q${mx} ${y0} ${mx} ${y0+r0}`;cx=mx;mark(y0+r0);
+ const dots=[...$('ol').querySelectorAll('.stop')].map(e=>at(e)),x=Math.round(dots[0].x),wide=innerWidth>860,mx=Math.round(wide?Math.min(W-9,W/2+610):W-9),lx=9;
+ const st0=at($('start'),0,0).y,top9=Math.round(at($('mess'),0,0).y),cards=q('.pain ul'),sick=q('.sick .w'),pick=$('pick'),cmp=$('cmp');
+ const y0=Math.round(at($('why'),0,0).y)+(wide?46:22);let d='',cx=0,cy=0;const parts=[];
+ const down=y=>{d+=`V${y}`;if(y>cy)parts.push({a:cy,b:y,x:cx});cy=y},bend=(c,a,b,y1,y2)=>{d+=c;parts.push({a,b,y1,y2,d:`M${cx} ${cy}`+c});cy=b};
+ const turn=(to,y,r)=>{const k=to>cx?1:-1;y=Math.round(y);r=Math.floor(Math.min(r,Math.abs(to-cx)/2));down(y-r);bend(`Q${cx} ${y} ${cx+k*r} ${y}H${to-k*r}Q${to} ${y} ${to} ${y+r}`,y-r,y+r,y-r,y+r);cx=to};
+ const swing=(to,a,b)=>{a=Math.round(a);b=Math.round(b);down(a);bend(`C${cx} ${a+(b-a)*.62} ${to} ${a+(b-a)*.36} ${to} ${b}`,a,b,a,b);cx=to};
+ const r0=wide?130:30;d=`M-4 ${y0}`;cx=-4;cy=y0;bend(`H${mx-r0}Q${mx} ${y0} ${mx} ${y0+r0}`,y0-(wide?330:260),y0+r0,y0,y0+r0);cx=mx;
  if(wide){turn(x,mid(cards,sick),84);swing(mx,at(pick,0,1).y-140,at(pick,0,1).y+170);turn(x,st0+58,130);swing(mx,at(cmp,0,1).y-190,Math.min(at(cmp,0,1).y+170,top9))}
  else{turn(lx,mid(cards,q('.sick h2')),28);turn(mx,mid(sick,q('.feat h2')),28);turn(lx,mid(pick,q('.ask h2')),28);swing(x,st0+30,st0+120);turn(mx,mid($('also'),q('.vs h2')),28)}
- d+=`V${top9}`;mark(top9);
- for(const i of ['rail','ink'])$(i).setAttribute('d',d);len=P.getTotalLength();
+ down(top9);$('rail').setAttribute('d',d);stepY=dots.map(p=>p.y);
  $('line').setAttribute('width',W);$('line').setAttribute('height',home.offsetHeight);$('node').setAttribute('transform',`translate(${wide?W/2-569:31} ${y0})`);
  const span=top9-y0,stops=a=>a.map(c=>`<stop offset="${Math.max(0,Math.min(1,(c[0]-y0)/span))}" stop-color="${c[1]}" stop-opacity="${c[2]??1}"/>`).join('');
- for(const g of ['lg','rg']){$(g).setAttribute('y1',y0);$(g).setAttribute('y2',top9)}
- $('lg').innerHTML=stops([[y0,'#f28aa5'],[at(cards).y,'#f28aa5'],[at(sick).y,'#f7b08a'],[at(pick).y,'#d99bf0'],[at(q('.stage')).y,'#a99bf5'],...dots.map((p,i)=>[p.y,C[i]]),[at(cmp).y,'#d99bf0'],[top9,'#a99bf5']]);
+ $('rg').setAttribute('y1',y0);$('rg').setAttribute('y2',top9);
+ const tint=[[y0,'#f28aa5'],[at(cards).y,'#f28aa5'],[at(sick).y,'#f7b08a'],[at(pick).y,'#d99bf0'],[at(q('.stage')).y,'#a99bf5'],...dots.map((p,i)=>[p.y,C[i]]),[at(cmp).y,'#d99bf0'],[top9,'#a99bf5']];
  $('rg').innerHTML=stops([[y0,'#2c252c'],[top9-180,'#2c252c'],[top9,'#2c252c',0]]);
- P.style.strokeDasharray=len+' '+len;
- edge9=mx+o.left;inkAt=-1;stepAt=-2;geo();follow()};
-const reach=y=>{const m=marks;if(!m.length||y<=m[0][0])return 0;for(let i=1;i<m.length;i++)if(y<=m[i][0]){const a=m[i-1],b=m[i];return a[1]+(b[1]-a[1])*(y-a[0])/Math.max(1,b[0]-a[0])}return len};
+ $('inks').innerHTML=parts.map((q,i)=>q.d?`<svg style="left:0;top:${q.y1-8}px" width="${W}" height="${q.y2-q.y1+16}" viewBox="0 ${q.y1-8} ${W} ${q.y2-q.y1+16}"><defs><linearGradient id="tg${i}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${y0}" y2="${top9}">${stops(tint)}</linearGradient></defs><path d="${q.d}" stroke="url(#tg${i})"/></svg>`:`<div style="left:${q.x-2}px;top:${q.a}px;height:${q.b-q.a}px"><i style="background:linear-gradient(${tint.map(c=>c[1]+' '+(c[0]-q.a)+'px').join()})"></i></div>`).join('');
+ runs=parts.map((q,i)=>{const e=$('inks').children[i],f=e.firstElementChild,h=q.b-q.a,P=q.d&&e.querySelector('path'),L=P?P.getTotalLength():0;let was=-1;if(P)P.style.strokeDasharray=L+' '+(L+9);
+  return y=>{const p=Math.max(0,Math.min(1,(y-q.a)/h));if(p===was)return;was=p;e.style.visibility=p?'visible':'hidden';if(P)P.style.strokeDashoffset=L*(1-p);else{const k=h*(1-p);e.style.transform=`translate3d(0,${-k}px,0)`;f.style.transform=`translate3d(0,${k}px,0)`}}});
+ edge9=mx+o.left;stepAt=-2;geo();follow()};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let clock=0,wait=0,play=0,go=0,shown='';
 const queue=()=>{if(!wait)wait=requestAnimationFrame(n=>{wait=0;follow(n)})};
 const follow=now=>{
- if(!len||!geom)return;const top=$('vhome').getBoundingClientRect().top,mt=$('mess').getBoundingClientRect().top,tip=geom.vh*.6;
- // steps: read first, write only when something changed
- let n=-1;if(mt>-geom.vh){const li=[...$('ol').children];li.forEach((x,i)=>{if(x.querySelector('.stop').getBoundingClientRect().top+9<=tip)n=i});
-  if(n!==stepAt){stepAt=n;li.forEach((x,i)=>{x.classList.toggle('on',i===n);x.classList.toggle('past',i<n)});const k=Math.max(0,Math.min(n,4));$('hold').style.setProperty('--c',C[k]);$('hold').querySelectorAll('.lay').forEach((x,i)=>{x.classList.toggle('on',i===k);x.classList.toggle('past',i<k)})}}
- const ink=Math.round(len-reach(tip-top));if(ink!==inkAt){inkAt=ink;$('ink').style.strokeDashoffset=ink}
+ if(!runs.length||!geom)return;const top=$('vhome').getBoundingClientRect().top,mt=$('mess').getBoundingClientRect().top,tip=geom.vh*.6,dt=now&&clock?Math.min(50,now-clock):16;clock=now||0;
+ // the end of the line flows after the reading point instead of being nailed to it, so an uneven scroll never shakes it
+ const aim=tip-top;let idle=true;if(head===null||still||Math.abs(aim-head)>geom.vh*2)head=aim;else{head+=(aim-head)*(1-Math.exp(-dt/90));if(Math.abs(aim-head)<.3)head=aim;else idle=false}
+ for(const f of runs)f(head);
+ let n=-1;stepY.forEach((y,i)=>{if(y<=head)n=i});
+ if(n!==stepAt){stepAt=n;[...$('ol').children].forEach((x,i)=>{x.classList.toggle('on',i===n);x.classList.toggle('past',i<n)});const k=Math.max(0,Math.min(n,4));$('hold').style.setProperty('--c',C[k]);$('hold').querySelectorAll('.lay').forEach((x,i)=>{x.classList.toggle('on',i===k);x.classList.toggle('past',i<k)})}
  // finale: glide towards the scroll position instead of jumping with every scroll event
- const to=still?1:Math.max(-.5,Math.min(1,(68-mt)/geom.run)),dt=now&&clock?Math.min(50,now-clock):16;clock=now||0;
- if(glide===null||still||to<=-.5)glide=to;else{const gap=to-glide,top1=dt*.0024;glide+=Math.max(-top1,Math.min(top1,gap*(1-Math.exp(-dt/70))));if(Math.abs(to-glide)<.0006)glide=to;else queue()}
+ const to=still?1:Math.max(-.5,Math.min(1,(68-mt)/geom.run));
+ if(glide===null||still||to<=-.5)glide=to;else{const gap=to-glide,top1=dt*.0024;glide+=Math.max(-top1,Math.min(top1,gap*(1-Math.exp(-dt/70))));if(Math.abs(to-glide)<.0006)glide=to;else idle=false}
  // the line follows the finger; once it arrives, the transformation plays by itself, so it can't get stuck halfway
- if(still)play=1;else{if(glide>.5)go=1;else if(glide<.4)go=0;if(play!==go){play=go?Math.min(1,play+dt/1200):Math.max(0,play-dt/600);queue()}}
- if(glide===to&&play===go)clock=0;
- finale(tip-Math.max(mt,68))};
+ if(still)play=1;else{if(glide>.5)go=1;else if(glide<.4)go=0;if(play!==go){play=go?Math.min(1,play+dt/1200):Math.max(0,play-dt/600);idle=false}}
+ if(idle&&play===go)clock=0;else queue();
+ finale(head+top-Math.max(mt,68))};
 addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);const size=new ResizeObserver(()=>draw());size.observe($('vhome'));const tidy=new ResizeObserver(()=>{geo();queue()});for(const i of ['pin','ft9','mark'])tidy.observe($(i));document.fonts?.ready.then(()=>{draw();seat()});
 const seg9=(t,a,b)=>{const x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x)};
 const finale=raw=>{
